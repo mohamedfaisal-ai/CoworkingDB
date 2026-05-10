@@ -65,10 +65,10 @@ namespace Coworking
             SqlCommand sqlCommand = new SqlCommand();
             sqlCommand.Connection = sqlConnection;
             sqlConnection.Open();
-            sqlCommand.CommandText = "UPDATE MEMBERS SET FullName='" + txtFullName.Text +
-                                     "', Corporate='" + txtCorporate.Text +
-                                     "', DigitalID='" + txtDigitalID.Text +
-                                     "' WHERE MemberID='" + txtMemberID.Text + "'";
+            sqlCommand.CommandText = "UPDATE MEMBERS SET FULLNAME='" + txtFullName.Text +
+                                     "', CORPORATEAFFILIATION='" + txtCorporate.Text +
+                                     "', DIGITALID='" + txtDigitalID.Text +
+                                     "' WHERE MEMBERID_='" + txtMemberID.Text + "'";
             sqlCommand.ExecuteNonQuery();
             sqlConnection.Close();
             MessageBox.Show("Update has been successful");
@@ -80,7 +80,7 @@ namespace Coworking
             SqlCommand sqlCommand = new SqlCommand();
             sqlCommand.Connection = sqlConnection;
             sqlConnection.Open();
-            sqlCommand.CommandText = "DELETE FROM MEMBERS WHERE MemberID='" + txtMemberID.Text + "'";
+            sqlCommand.CommandText = "DELETE FROM MEMBERS WHERE MEMBERID_='" + txtMemberID.Text + "'";
             sqlCommand.ExecuteNonQuery();
             sqlConnection.Close();
             MessageBox.Show("Deletion has been successful");
