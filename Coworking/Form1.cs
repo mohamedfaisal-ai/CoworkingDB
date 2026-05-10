@@ -26,9 +26,6 @@ namespace Coworking
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
-            // TODO: This line of code loads data into the 'coworkingDBDataSet.MEMBERS' table. You can move, or remove it, as needed.
-            
-
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -36,7 +33,10 @@ namespace Coworking
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+
+
+        //--------MEMBERS---------
+        private void btnInsertMember_Click(object sender, EventArgs e)
         {
             SqlConnection sqlConnection = new SqlConnection(connectionString);
             SqlCommand sqlCommand = new SqlCommand();
@@ -49,10 +49,6 @@ namespace Coworking
             MessageBox.Show("Insertion has been successful");
         }
 
-        private void tabPage1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnShowMember_Click(object sender, EventArgs e)
         {
@@ -85,5 +81,73 @@ namespace Coworking
             sqlConnection.Close();
             MessageBox.Show("Deletion has been successful");
         }
+
+
+
+
+
+        //--------Reservation---------
+        private void btnRESERVATIONInsert_Click(object sender, EventArgs e)
+        {
+            DateTime start = DateTime.Parse(txtSTARTTIME.Text);
+            DateTime end = DateTime.Parse(txtENDTIME.Text);
+            int totalHours = (int)(end - start).TotalHours;
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "INSERT INTO RESERVATION (WORKSPACEID_, MEMBERID_, RESERVATIONID, RESERVATIONDATE, STARTTIME, ENDTIME, TOTALHOURS, STATUS)" +
+                "VALUES('" + txtWORKSPACEID.Text + "', '" +
+                tetMEMBERIDFK.Text + "','" +
+                txtRESERVATIONID.Text + "','" +
+                txtRESERVATIONDATE.Text + "','" + 
+                txtSTARTTIME.Text + "','" +
+                txtENDTIME.Text + "','" +
+                totalHours +
+                "','" + txtSTATUS.Text +
+                "')";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Insertion has been successful");
+        }
+        private void btnRESERVATIONDelete_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "DELETE FROM RESERVATION WHERE RESERVATIONID='" + txtRESERVATIONID.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Deletion has been successful");
+        }
+
+        private void btnRESERVATIONUpdate_Click(object sender, EventArgs e)
+        {
+            DateTime start = DateTime.Parse(txtSTARTTIME.Text);
+            DateTime end = DateTime.Parse(txtENDTIME.Text);
+            int totalHours = (int)(end - start).TotalHours;
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "UPDATE RESERVATION SET WORKSPACEID_='" + txtWORKSPACEID.Text +
+                                     "', MEMBERID_='" + tetMEMBERIDFK.Text +
+                                     "', RESERVATIONDATE='" + txtRESERVATIONDATE.Text +
+                                     "', STARTTIME='" + txtSTARTTIME.Text +
+                                     "', ENDTIME='" + txtENDTIME.Text +
+                                     "', TOTALHOURS='" + totalHours +
+                                     "', STATUS='" + txtSTATUS.Text +
+                                     "' WHERE RESERVATIONID=" + txtRESERVATIONID.Text;
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Update has been successful");
+        }
+
+        private void btnRESERVATIONShow_Click(object sender, EventArgs e)
+        {
+            this.rESERVATIONTableAdapter.Fill(this.coworkingDBDataSet.RESERVATION);
+        }
+
     }
 }
