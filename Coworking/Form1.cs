@@ -13,7 +13,7 @@ namespace Coworking
 {
     public partial class Form1 : Form
     {
-        string connectionString = "Data Source=.;Initial Catalog=CoworkingDB;Integrated Security=True;Encrypt=True";
+        string connectionString = "Data Source=.;Initial Catalog=CoworkingDB;Integrated Security=True;TrustServerCertificate=True";
 
         public Form1()
         {
@@ -22,7 +22,68 @@ namespace Coworking
 
         private void Form1_Load(object sender, EventArgs e)
         {
+        }
+
+        private void Form1_Load_1(object sender, EventArgs e)
+        {
+            // TODO: This line of code loads data into the 'coworkingDBDataSet.MEMBERS' table. You can move, or remove it, as needed.
+            
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
             SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "INSERT INTO MEMBERS VALUES ('" + txtMemberID.Text + "','" +
+                txtFullName.Text + "','" + txtCorporate.Text + "','" + txtDigitalID.Text + "')";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Insertion has been successful");
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnShowMember_Click(object sender, EventArgs e)
+        {
+            this.mEMBERSTableAdapter.Fill(this.coworkingDBDataSet.MEMBERS);
+        }
+
+        private void btnUpdateMember_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "UPDATE MEMBERS SET FullName='" + txtFullName.Text +
+                                     "', Corporate='" + txtCorporate.Text +
+                                     "', DigitalID='" + txtDigitalID.Text +
+                                     "' WHERE MemberID='" + txtMemberID.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Update has been successful");
+        }
+
+        private void btnDeleteMember_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "DELETE FROM MEMBERS WHERE MemberID='" + txtMemberID.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Deletion has been successful");
         }
     }
 }
