@@ -26,6 +26,7 @@ namespace Coworking
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
+            
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -149,5 +150,14 @@ namespace Coworking
             this.rESERVATIONTableAdapter.Fill(this.coworkingDBDataSet.RESERVATION);
         }
 
+        private void Show_Click(object sender, EventArgs e)
+        {
+            this.rEPORTTableAdapter.Fill(this.coworkingDBDataSet2.REPORT);
+            //this.rEPORTTableAdapter.Fill(this.coworkingDBDataSet1.REPORT);
+        }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+        }
     }
 }

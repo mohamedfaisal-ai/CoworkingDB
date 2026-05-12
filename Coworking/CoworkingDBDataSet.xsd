@@ -390,26 +390,50 @@ SELECT HUBID, WORKSPACEID_, WORKSPACETYPE, HOURLYRATE, DAILYRATE, AVAILABILITYST
             </Mappings>
             <Sources />
           </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="REPORTTableAdapter" GeneratorDataComponentClassName="REPORTTableAdapter" Name="REPORT" UserDataComponentName="REPORTTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CoworkingDBConnectionString (Settings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT M.FULLNAME, M.CORPORATEAFFILIATION, 
+       R.RESERVATIONDATE, R.STARTTIME, R.ENDTIME, R.STATUS
+FROM MEMBERS M
+JOIN RESERVATION R ON M.MEMBERID_ = R.MEMBERID_</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="FULLNAME" DataSetColumn="FULLNAME" />
+              <Mapping SourceColumn="CORPORATEAFFILIATION" DataSetColumn="CORPORATEAFFILIATION" />
+              <Mapping SourceColumn="RESERVATIONDATE" DataSetColumn="RESERVATIONDATE" />
+              <Mapping SourceColumn="STARTTIME" DataSetColumn="STARTTIME" />
+              <Mapping SourceColumn="ENDTIME" DataSetColumn="ENDTIME" />
+              <Mapping SourceColumn="STATUS" DataSetColumn="STATUS" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
         </Tables>
         <Sources />
       </DataSource>
     </xs:appinfo>
   </xs:annotation>
-  <xs:element name="CoworkingDBDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="CoworkingDBDataSet" msprop:Generator_DataSetName="CoworkingDBDataSet">
+  <xs:element name="CoworkingDBDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="CoworkingDBDataSet" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="CoworkingDBDataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="EQUIPMENT" msprop:Generator_RowEvHandlerName="EQUIPMENTRowChangeEventHandler" msprop:Generator_RowDeletedName="EQUIPMENTRowDeleted" msprop:Generator_RowDeletingName="EQUIPMENTRowDeleting" msprop:Generator_RowEvArgName="EQUIPMENTRowChangeEvent" msprop:Generator_TablePropName="EQUIPMENT" msprop:Generator_RowChangedName="EQUIPMENTRowChanged" msprop:Generator_RowChangingName="EQUIPMENTRowChanging" msprop:Generator_TableClassName="EQUIPMENTDataTable" msprop:Generator_RowClassName="EQUIPMENTRow" msprop:Generator_TableVarName="tableEQUIPMENT" msprop:Generator_UserTableName="EQUIPMENT">
+        <xs:element name="EQUIPMENT" msprop:Generator_RowClassName="EQUIPMENTRow" msprop:Generator_RowEvHandlerName="EQUIPMENTRowChangeEventHandler" msprop:Generator_RowDeletedName="EQUIPMENTRowDeleted" msprop:Generator_RowDeletingName="EQUIPMENTRowDeleting" msprop:Generator_RowEvArgName="EQUIPMENTRowChangeEvent" msprop:Generator_TablePropName="EQUIPMENT" msprop:Generator_RowChangedName="EQUIPMENTRowChanged" msprop:Generator_UserTableName="EQUIPMENT" msprop:Generator_RowChangingName="EQUIPMENTRowChanging" msprop:Generator_TableClassName="EQUIPMENTDataTable" msprop:Generator_TableVarName="tableEQUIPMENT">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="EQUIPMENTID" msprop:Generator_ColumnPropNameInRow="EQUIPMENTID" msprop:Generator_ColumnPropNameInTable="EQUIPMENTIDColumn" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTID" msprop:Generator_UserColumnName="EQUIPMENTID" type="xs:int" />
-              <xs:element name="EQUIPMENTNAME" msprop:Generator_ColumnPropNameInRow="EQUIPMENTNAME" msprop:Generator_ColumnPropNameInTable="EQUIPMENTNAMEColumn" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTNAME" msprop:Generator_UserColumnName="EQUIPMENTNAME" minOccurs="0">
+              <xs:element name="EQUIPMENTID" msprop:Generator_UserColumnName="EQUIPMENTID" msprop:Generator_ColumnPropNameInTable="EQUIPMENTIDColumn" msprop:Generator_ColumnPropNameInRow="EQUIPMENTID" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTID" type="xs:int" />
+              <xs:element name="EQUIPMENTNAME" msprop:Generator_UserColumnName="EQUIPMENTNAME" msprop:Generator_ColumnPropNameInTable="EQUIPMENTNAMEColumn" msprop:Generator_ColumnPropNameInRow="EQUIPMENTNAME" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTNAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="20" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="EQUIPMENTTYPE" msprop:Generator_ColumnPropNameInRow="EQUIPMENTTYPE" msprop:Generator_ColumnPropNameInTable="EQUIPMENTTYPEColumn" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTTYPE" msprop:Generator_UserColumnName="EQUIPMENTTYPE" minOccurs="0">
+              <xs:element name="EQUIPMENTTYPE" msprop:Generator_UserColumnName="EQUIPMENTTYPE" msprop:Generator_ColumnPropNameInTable="EQUIPMENTTYPEColumn" msprop:Generator_ColumnPropNameInRow="EQUIPMENTTYPE" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTTYPE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="20" />
@@ -419,10 +443,112 @@ SELECT HUBID, WORKSPACEID_, WORKSPACETYPE, HOURLYRATE, DAILYRATE, AVAILABILITYST
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="MEMBERS" msprop:Generator_RowEvHandlerName="MEMBERSRowChangeEventHandler" msprop:Generator_RowDeletedName="MEMBERSRowDeleted" msprop:Generator_RowDeletingName="MEMBERSRowDeleting" msprop:Generator_RowEvArgName="MEMBERSRowChangeEvent" msprop:Generator_TablePropName="MEMBERS" msprop:Generator_RowChangedName="MEMBERSRowChanged" msprop:Generator_RowChangingName="MEMBERSRowChanging" msprop:Generator_TableClassName="MEMBERSDataTable" msprop:Generator_RowClassName="MEMBERSRow" msprop:Generator_TableVarName="tableMEMBERS" msprop:Generator_UserTableName="MEMBERS">
+        <xs:element name="MEMBERS" msprop:Generator_RowClassName="MEMBERSRow" msprop:Generator_RowEvHandlerName="MEMBERSRowChangeEventHandler" msprop:Generator_RowDeletedName="MEMBERSRowDeleted" msprop:Generator_RowDeletingName="MEMBERSRowDeleting" msprop:Generator_RowEvArgName="MEMBERSRowChangeEvent" msprop:Generator_TablePropName="MEMBERS" msprop:Generator_RowChangedName="MEMBERSRowChanged" msprop:Generator_UserTableName="MEMBERS" msprop:Generator_RowChangingName="MEMBERSRowChanging" msprop:Generator_TableClassName="MEMBERSDataTable" msprop:Generator_TableVarName="tableMEMBERS">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="MEMBERID_" msprop:Generator_ColumnPropNameInRow="MEMBERID_" msprop:Generator_ColumnPropNameInTable="MEMBERID_Column" msprop:Generator_ColumnVarNameInTable="columnMEMBERID_" msprop:Generator_UserColumnName="MEMBERID_" type="xs:int" />
+              <xs:element name="MEMBERID_" msprop:Generator_UserColumnName="MEMBERID_" msprop:Generator_ColumnPropNameInTable="MEMBERID_Column" msprop:Generator_ColumnPropNameInRow="MEMBERID_" msprop:Generator_ColumnVarNameInTable="columnMEMBERID_" type="xs:int" />
+              <xs:element name="FULLNAME" msprop:Generator_UserColumnName="FULLNAME" msprop:Generator_ColumnPropNameInTable="FULLNAMEColumn" msprop:Generator_ColumnPropNameInRow="FULLNAME" msprop:Generator_ColumnVarNameInTable="columnFULLNAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CORPORATEAFFILIATION" msprop:Generator_UserColumnName="CORPORATEAFFILIATION" msprop:Generator_ColumnPropNameInTable="CORPORATEAFFILIATIONColumn" msprop:Generator_ColumnPropNameInRow="CORPORATEAFFILIATION" msprop:Generator_ColumnVarNameInTable="columnCORPORATEAFFILIATION" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DIGITALID" msprop:Generator_UserColumnName="DIGITALID" msprop:Generator_ColumnPropNameInTable="DIGITALIDColumn" msprop:Generator_ColumnPropNameInRow="DIGITALID" msprop:Generator_ColumnVarNameInTable="columnDIGITALID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RESERVATION" msprop:Generator_RowClassName="RESERVATIONRow" msprop:Generator_RowEvHandlerName="RESERVATIONRowChangeEventHandler" msprop:Generator_RowDeletedName="RESERVATIONRowDeleted" msprop:Generator_RowDeletingName="RESERVATIONRowDeleting" msprop:Generator_RowEvArgName="RESERVATIONRowChangeEvent" msprop:Generator_TablePropName="RESERVATION" msprop:Generator_RowChangedName="RESERVATIONRowChanged" msprop:Generator_UserTableName="RESERVATION" msprop:Generator_RowChangingName="RESERVATIONRowChanging" msprop:Generator_TableClassName="RESERVATIONDataTable" msprop:Generator_TableVarName="tableRESERVATION">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="WORKSPACEID_" msprop:Generator_UserColumnName="WORKSPACEID_" msprop:Generator_ColumnPropNameInTable="WORKSPACEID_Column" msprop:Generator_ColumnPropNameInRow="WORKSPACEID_" msprop:Generator_ColumnVarNameInTable="columnWORKSPACEID_" type="xs:int" minOccurs="0" />
+              <xs:element name="MEMBERID_" msprop:Generator_UserColumnName="MEMBERID_" msprop:Generator_ColumnPropNameInTable="MEMBERID_Column" msprop:Generator_ColumnPropNameInRow="MEMBERID_" msprop:Generator_ColumnVarNameInTable="columnMEMBERID_" type="xs:int" minOccurs="0" />
+              <xs:element name="RESERVATIONID" msprop:Generator_UserColumnName="RESERVATIONID" msprop:Generator_ColumnPropNameInTable="RESERVATIONIDColumn" msprop:Generator_ColumnPropNameInRow="RESERVATIONID" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONID" type="xs:int" />
+              <xs:element name="RESERVATIONDATE" msprop:Generator_UserColumnName="RESERVATIONDATE" msprop:Generator_ColumnPropNameInTable="RESERVATIONDATEColumn" msprop:Generator_ColumnPropNameInRow="RESERVATIONDATE" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONDATE" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="STARTTIME" msprop:Generator_UserColumnName="STARTTIME" msprop:Generator_ColumnPropNameInTable="STARTTIMEColumn" msprop:Generator_ColumnPropNameInRow="STARTTIME" msprop:Generator_ColumnVarNameInTable="columnSTARTTIME" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="ENDTIME" msprop:Generator_UserColumnName="ENDTIME" msprop:Generator_ColumnPropNameInTable="ENDTIMEColumn" msprop:Generator_ColumnPropNameInRow="ENDTIME" msprop:Generator_ColumnVarNameInTable="columnENDTIME" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TOTALHOURS" msprop:Generator_UserColumnName="TOTALHOURS" msprop:Generator_ColumnPropNameInTable="TOTALHOURSColumn" msprop:Generator_ColumnPropNameInRow="TOTALHOURS" msprop:Generator_ColumnVarNameInTable="columnTOTALHOURS" type="xs:int" minOccurs="0" />
+              <xs:element name="STATUS" msprop:Generator_UserColumnName="STATUS" msprop:Generator_ColumnPropNameInTable="STATUSColumn" msprop:Generator_ColumnPropNameInRow="STATUS" msprop:Generator_ColumnVarNameInTable="columnSTATUS" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RESERVED_EQUIPMENT" msprop:Generator_RowClassName="RESERVED_EQUIPMENTRow" msprop:Generator_RowEvHandlerName="RESERVED_EQUIPMENTRowChangeEventHandler" msprop:Generator_RowDeletedName="RESERVED_EQUIPMENTRowDeleted" msprop:Generator_RowDeletingName="RESERVED_EQUIPMENTRowDeleting" msprop:Generator_RowEvArgName="RESERVED_EQUIPMENTRowChangeEvent" msprop:Generator_TablePropName="RESERVED_EQUIPMENT" msprop:Generator_RowChangedName="RESERVED_EQUIPMENTRowChanged" msprop:Generator_UserTableName="RESERVED_EQUIPMENT" msprop:Generator_RowChangingName="RESERVED_EQUIPMENTRowChanging" msprop:Generator_TableClassName="RESERVED_EQUIPMENTDataTable" msprop:Generator_TableVarName="tableRESERVED_EQUIPMENT">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="EQUIPMENTID" msprop:Generator_UserColumnName="EQUIPMENTID" msprop:Generator_ColumnPropNameInTable="EQUIPMENTIDColumn" msprop:Generator_ColumnPropNameInRow="EQUIPMENTID" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTID" type="xs:int" minOccurs="0" />
+              <xs:element name="RESERVATIONID" msprop:Generator_UserColumnName="RESERVATIONID" msprop:Generator_ColumnPropNameInTable="RESERVATIONIDColumn" msprop:Generator_ColumnPropNameInRow="RESERVATIONID" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONID" type="xs:int" minOccurs="0" />
+              <xs:element name="DURATIONOFUSER" msprop:Generator_UserColumnName="DURATIONOFUSER" msprop:Generator_ColumnPropNameInTable="DURATIONOFUSERColumn" msprop:Generator_ColumnPropNameInRow="DURATIONOFUSER" msprop:Generator_ColumnVarNameInTable="columnDURATIONOFUSER" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="URBAN_HUB" msprop:Generator_RowClassName="URBAN_HUBRow" msprop:Generator_RowEvHandlerName="URBAN_HUBRowChangeEventHandler" msprop:Generator_RowDeletedName="URBAN_HUBRowDeleted" msprop:Generator_RowDeletingName="URBAN_HUBRowDeleting" msprop:Generator_RowEvArgName="URBAN_HUBRowChangeEvent" msprop:Generator_TablePropName="URBAN_HUB" msprop:Generator_RowChangedName="URBAN_HUBRowChanged" msprop:Generator_UserTableName="URBAN_HUB" msprop:Generator_RowChangingName="URBAN_HUBRowChanging" msprop:Generator_TableClassName="URBAN_HUBDataTable" msprop:Generator_TableVarName="tableURBAN_HUB">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="HUBID" msprop:Generator_UserColumnName="HUBID" msprop:Generator_ColumnPropNameInTable="HUBIDColumn" msprop:Generator_ColumnPropNameInRow="HUBID" msprop:Generator_ColumnVarNameInTable="columnHUBID" type="xs:int" />
+              <xs:element name="HUBNAME" msprop:Generator_UserColumnName="HUBNAME" msprop:Generator_ColumnPropNameInTable="HUBNAMEColumn" msprop:Generator_ColumnPropNameInRow="HUBNAME" msprop:Generator_ColumnVarNameInTable="columnHUBNAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DISTRICT" msprop:Generator_UserColumnName="DISTRICT" msprop:Generator_ColumnPropNameInTable="DISTRICTColumn" msprop:Generator_ColumnPropNameInRow="DISTRICT" msprop:Generator_ColumnVarNameInTable="columnDISTRICT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ARCHITECTURALLAYOUT" msprop:Generator_UserColumnName="ARCHITECTURALLAYOUT" msprop:Generator_ColumnPropNameInTable="ARCHITECTURALLAYOUTColumn" msprop:Generator_ColumnPropNameInRow="ARCHITECTURALLAYOUT" msprop:Generator_ColumnVarNameInTable="columnARCHITECTURALLAYOUT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="WORKSPACE" msprop:Generator_RowClassName="WORKSPACERow" msprop:Generator_RowEvHandlerName="WORKSPACERowChangeEventHandler" msprop:Generator_RowDeletedName="WORKSPACERowDeleted" msprop:Generator_RowDeletingName="WORKSPACERowDeleting" msprop:Generator_RowEvArgName="WORKSPACERowChangeEvent" msprop:Generator_TablePropName="WORKSPACE" msprop:Generator_RowChangedName="WORKSPACERowChanged" msprop:Generator_UserTableName="WORKSPACE" msprop:Generator_RowChangingName="WORKSPACERowChanging" msprop:Generator_TableClassName="WORKSPACEDataTable" msprop:Generator_TableVarName="tableWORKSPACE">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="HUBID" msprop:Generator_UserColumnName="HUBID" msprop:Generator_ColumnPropNameInTable="HUBIDColumn" msprop:Generator_ColumnPropNameInRow="HUBID" msprop:Generator_ColumnVarNameInTable="columnHUBID" type="xs:int" minOccurs="0" />
+              <xs:element name="WORKSPACEID_" msprop:Generator_UserColumnName="WORKSPACEID_" msprop:Generator_ColumnPropNameInTable="WORKSPACEID_Column" msprop:Generator_ColumnPropNameInRow="WORKSPACEID_" msprop:Generator_ColumnVarNameInTable="columnWORKSPACEID_" type="xs:int" />
+              <xs:element name="WORKSPACETYPE" msprop:Generator_UserColumnName="WORKSPACETYPE" msprop:Generator_ColumnPropNameInTable="WORKSPACETYPEColumn" msprop:Generator_ColumnPropNameInRow="WORKSPACETYPE" msprop:Generator_ColumnVarNameInTable="columnWORKSPACETYPE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="HOURLYRATE" msprop:Generator_UserColumnName="HOURLYRATE" msprop:Generator_ColumnPropNameInTable="HOURLYRATEColumn" msprop:Generator_ColumnPropNameInRow="HOURLYRATE" msprop:Generator_ColumnVarNameInTable="columnHOURLYRATE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DAILYRATE" msprop:Generator_UserColumnName="DAILYRATE" msprop:Generator_ColumnPropNameInTable="DAILYRATEColumn" msprop:Generator_ColumnPropNameInRow="DAILYRATE" msprop:Generator_ColumnVarNameInTable="columnDAILYRATE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AVAILABILITYSTATUS" msprop:Generator_UserColumnName="AVAILABILITYSTATUS" msprop:Generator_ColumnPropNameInTable="AVAILABILITYSTATUSColumn" msprop:Generator_ColumnPropNameInRow="AVAILABILITYSTATUS" msprop:Generator_ColumnVarNameInTable="columnAVAILABILITYSTATUS" type="xs:boolean" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="REPORT" msprop:Generator_RowEvHandlerName="REPORTRowChangeEventHandler" msprop:Generator_RowDeletedName="REPORTRowDeleted" msprop:Generator_RowDeletingName="REPORTRowDeleting" msprop:Generator_RowEvArgName="REPORTRowChangeEvent" msprop:Generator_TablePropName="REPORT" msprop:Generator_RowChangedName="REPORTRowChanged" msprop:Generator_RowChangingName="REPORTRowChanging" msprop:Generator_TableClassName="REPORTDataTable" msprop:Generator_RowClassName="REPORTRow" msprop:Generator_TableVarName="tableREPORT" msprop:Generator_UserTableName="REPORT">
+          <xs:complexType>
+            <xs:sequence>
               <xs:element name="FULLNAME" msprop:Generator_ColumnPropNameInRow="FULLNAME" msprop:Generator_ColumnPropNameInTable="FULLNAMEColumn" msprop:Generator_ColumnVarNameInTable="columnFULLNAME" msprop:Generator_UserColumnName="FULLNAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -437,26 +563,9 @@ SELECT HUBID, WORKSPACEID_, WORKSPACETYPE, HOURLYRATE, DAILYRATE, AVAILABILITYST
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="DIGITALID" msprop:Generator_ColumnPropNameInRow="DIGITALID" msprop:Generator_ColumnPropNameInTable="DIGITALIDColumn" msprop:Generator_ColumnVarNameInTable="columnDIGITALID" msprop:Generator_UserColumnName="DIGITALID" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="20" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="RESERVATION" msprop:Generator_RowEvHandlerName="RESERVATIONRowChangeEventHandler" msprop:Generator_RowDeletedName="RESERVATIONRowDeleted" msprop:Generator_RowDeletingName="RESERVATIONRowDeleting" msprop:Generator_RowEvArgName="RESERVATIONRowChangeEvent" msprop:Generator_TablePropName="RESERVATION" msprop:Generator_RowChangedName="RESERVATIONRowChanged" msprop:Generator_RowChangingName="RESERVATIONRowChanging" msprop:Generator_TableClassName="RESERVATIONDataTable" msprop:Generator_RowClassName="RESERVATIONRow" msprop:Generator_TableVarName="tableRESERVATION" msprop:Generator_UserTableName="RESERVATION">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="WORKSPACEID_" msprop:Generator_ColumnPropNameInRow="WORKSPACEID_" msprop:Generator_ColumnPropNameInTable="WORKSPACEID_Column" msprop:Generator_ColumnVarNameInTable="columnWORKSPACEID_" msprop:Generator_UserColumnName="WORKSPACEID_" type="xs:int" minOccurs="0" />
-              <xs:element name="MEMBERID_" msprop:Generator_ColumnPropNameInRow="MEMBERID_" msprop:Generator_ColumnPropNameInTable="MEMBERID_Column" msprop:Generator_ColumnVarNameInTable="columnMEMBERID_" msprop:Generator_UserColumnName="MEMBERID_" type="xs:int" minOccurs="0" />
-              <xs:element name="RESERVATIONID" msprop:Generator_ColumnPropNameInRow="RESERVATIONID" msprop:Generator_ColumnPropNameInTable="RESERVATIONIDColumn" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONID" msprop:Generator_UserColumnName="RESERVATIONID" type="xs:int" />
               <xs:element name="RESERVATIONDATE" msprop:Generator_ColumnPropNameInRow="RESERVATIONDATE" msprop:Generator_ColumnPropNameInTable="RESERVATIONDATEColumn" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONDATE" msprop:Generator_UserColumnName="RESERVATIONDATE" type="xs:dateTime" minOccurs="0" />
               <xs:element name="STARTTIME" msprop:Generator_ColumnPropNameInRow="STARTTIME" msprop:Generator_ColumnPropNameInTable="STARTTIMEColumn" msprop:Generator_ColumnVarNameInTable="columnSTARTTIME" msprop:Generator_UserColumnName="STARTTIME" type="xs:dateTime" minOccurs="0" />
               <xs:element name="ENDTIME" msprop:Generator_ColumnPropNameInRow="ENDTIME" msprop:Generator_ColumnPropNameInTable="ENDTIMEColumn" msprop:Generator_ColumnVarNameInTable="columnENDTIME" msprop:Generator_UserColumnName="ENDTIME" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="TOTALHOURS" msprop:Generator_ColumnPropNameInRow="TOTALHOURS" msprop:Generator_ColumnPropNameInTable="TOTALHOURSColumn" msprop:Generator_ColumnVarNameInTable="columnTOTALHOURS" msprop:Generator_UserColumnName="TOTALHOURS" type="xs:int" minOccurs="0" />
               <xs:element name="STATUS" msprop:Generator_ColumnPropNameInRow="STATUS" msprop:Generator_ColumnPropNameInTable="STATUSColumn" msprop:Generator_ColumnVarNameInTable="columnSTATUS" msprop:Generator_UserColumnName="STATUS" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -464,61 +573,6 @@ SELECT HUBID, WORKSPACEID_, WORKSPACETYPE, HOURLYRATE, DAILYRATE, AVAILABILITYST
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="RESERVED_EQUIPMENT" msprop:Generator_RowEvHandlerName="RESERVED_EQUIPMENTRowChangeEventHandler" msprop:Generator_RowDeletedName="RESERVED_EQUIPMENTRowDeleted" msprop:Generator_RowDeletingName="RESERVED_EQUIPMENTRowDeleting" msprop:Generator_RowEvArgName="RESERVED_EQUIPMENTRowChangeEvent" msprop:Generator_TablePropName="RESERVED_EQUIPMENT" msprop:Generator_RowChangedName="RESERVED_EQUIPMENTRowChanged" msprop:Generator_RowChangingName="RESERVED_EQUIPMENTRowChanging" msprop:Generator_TableClassName="RESERVED_EQUIPMENTDataTable" msprop:Generator_RowClassName="RESERVED_EQUIPMENTRow" msprop:Generator_TableVarName="tableRESERVED_EQUIPMENT" msprop:Generator_UserTableName="RESERVED_EQUIPMENT">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="EQUIPMENTID" msprop:Generator_ColumnPropNameInRow="EQUIPMENTID" msprop:Generator_ColumnPropNameInTable="EQUIPMENTIDColumn" msprop:Generator_ColumnVarNameInTable="columnEQUIPMENTID" msprop:Generator_UserColumnName="EQUIPMENTID" type="xs:int" minOccurs="0" />
-              <xs:element name="RESERVATIONID" msprop:Generator_ColumnPropNameInRow="RESERVATIONID" msprop:Generator_ColumnPropNameInTable="RESERVATIONIDColumn" msprop:Generator_ColumnVarNameInTable="columnRESERVATIONID" msprop:Generator_UserColumnName="RESERVATIONID" type="xs:int" minOccurs="0" />
-              <xs:element name="DURATIONOFUSER" msprop:Generator_ColumnPropNameInRow="DURATIONOFUSER" msprop:Generator_ColumnPropNameInTable="DURATIONOFUSERColumn" msprop:Generator_ColumnVarNameInTable="columnDURATIONOFUSER" msprop:Generator_UserColumnName="DURATIONOFUSER" type="xs:int" minOccurs="0" />
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="URBAN_HUB" msprop:Generator_RowEvHandlerName="URBAN_HUBRowChangeEventHandler" msprop:Generator_RowDeletedName="URBAN_HUBRowDeleted" msprop:Generator_RowDeletingName="URBAN_HUBRowDeleting" msprop:Generator_RowEvArgName="URBAN_HUBRowChangeEvent" msprop:Generator_TablePropName="URBAN_HUB" msprop:Generator_RowChangedName="URBAN_HUBRowChanged" msprop:Generator_RowChangingName="URBAN_HUBRowChanging" msprop:Generator_TableClassName="URBAN_HUBDataTable" msprop:Generator_RowClassName="URBAN_HUBRow" msprop:Generator_TableVarName="tableURBAN_HUB" msprop:Generator_UserTableName="URBAN_HUB">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="HUBID" msprop:Generator_ColumnPropNameInRow="HUBID" msprop:Generator_ColumnPropNameInTable="HUBIDColumn" msprop:Generator_ColumnVarNameInTable="columnHUBID" msprop:Generator_UserColumnName="HUBID" type="xs:int" />
-              <xs:element name="HUBNAME" msprop:Generator_ColumnPropNameInRow="HUBNAME" msprop:Generator_ColumnPropNameInTable="HUBNAMEColumn" msprop:Generator_ColumnVarNameInTable="columnHUBNAME" msprop:Generator_UserColumnName="HUBNAME" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="200" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="DISTRICT" msprop:Generator_ColumnPropNameInRow="DISTRICT" msprop:Generator_ColumnPropNameInTable="DISTRICTColumn" msprop:Generator_ColumnVarNameInTable="columnDISTRICT" msprop:Generator_UserColumnName="DISTRICT" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="200" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="ARCHITECTURALLAYOUT" msprop:Generator_ColumnPropNameInRow="ARCHITECTURALLAYOUT" msprop:Generator_ColumnPropNameInTable="ARCHITECTURALLAYOUTColumn" msprop:Generator_ColumnVarNameInTable="columnARCHITECTURALLAYOUT" msprop:Generator_UserColumnName="ARCHITECTURALLAYOUT" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="200" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-            </xs:sequence>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="WORKSPACE" msprop:Generator_RowEvHandlerName="WORKSPACERowChangeEventHandler" msprop:Generator_RowDeletedName="WORKSPACERowDeleted" msprop:Generator_RowDeletingName="WORKSPACERowDeleting" msprop:Generator_RowEvArgName="WORKSPACERowChangeEvent" msprop:Generator_TablePropName="WORKSPACE" msprop:Generator_RowChangedName="WORKSPACERowChanged" msprop:Generator_RowChangingName="WORKSPACERowChanging" msprop:Generator_TableClassName="WORKSPACEDataTable" msprop:Generator_RowClassName="WORKSPACERow" msprop:Generator_TableVarName="tableWORKSPACE" msprop:Generator_UserTableName="WORKSPACE">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="HUBID" msprop:Generator_ColumnPropNameInRow="HUBID" msprop:Generator_ColumnPropNameInTable="HUBIDColumn" msprop:Generator_ColumnVarNameInTable="columnHUBID" msprop:Generator_UserColumnName="HUBID" type="xs:int" minOccurs="0" />
-              <xs:element name="WORKSPACEID_" msprop:Generator_ColumnPropNameInRow="WORKSPACEID_" msprop:Generator_ColumnPropNameInTable="WORKSPACEID_Column" msprop:Generator_ColumnVarNameInTable="columnWORKSPACEID_" msprop:Generator_UserColumnName="WORKSPACEID_" type="xs:int" />
-              <xs:element name="WORKSPACETYPE" msprop:Generator_ColumnPropNameInRow="WORKSPACETYPE" msprop:Generator_ColumnPropNameInTable="WORKSPACETYPEColumn" msprop:Generator_ColumnVarNameInTable="columnWORKSPACETYPE" msprop:Generator_UserColumnName="WORKSPACETYPE" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="20" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="HOURLYRATE" msprop:Generator_ColumnPropNameInRow="HOURLYRATE" msprop:Generator_ColumnPropNameInTable="HOURLYRATEColumn" msprop:Generator_ColumnVarNameInTable="columnHOURLYRATE" msprop:Generator_UserColumnName="HOURLYRATE" type="xs:decimal" minOccurs="0" />
-              <xs:element name="DAILYRATE" msprop:Generator_ColumnPropNameInRow="DAILYRATE" msprop:Generator_ColumnPropNameInTable="DAILYRATEColumn" msprop:Generator_ColumnVarNameInTable="columnDAILYRATE" msprop:Generator_UserColumnName="DAILYRATE" type="xs:decimal" minOccurs="0" />
-              <xs:element name="AVAILABILITYSTATUS" msprop:Generator_ColumnPropNameInRow="AVAILABILITYSTATUS" msprop:Generator_ColumnPropNameInTable="AVAILABILITYSTATUSColumn" msprop:Generator_ColumnVarNameInTable="columnAVAILABILITYSTATUS" msprop:Generator_UserColumnName="AVAILABILITYSTATUS" type="xs:boolean" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -547,11 +601,11 @@ SELECT HUBID, WORKSPACEID_, WORKSPACETYPE, HOURLYRATE, DAILYRATE, AVAILABILITYST
   </xs:element>
   <xs:annotation>
     <xs:appinfo>
-      <msdata:Relationship name="FK_RESERVAT_BOOKED_WORKSPAC" msdata:parent="WORKSPACE" msdata:child="RESERVATION" msdata:parentkey="WORKSPACEID_" msdata:childkey="WORKSPACEID_" msprop:Generator_UserParentTable="WORKSPACE" msprop:Generator_UserChildTable="RESERVATION" msprop:Generator_RelationVarName="relationFK_RESERVAT_BOOKED_WORKSPAC" msprop:Generator_UserRelationName="FK_RESERVAT_BOOKED_WORKSPAC" msprop:Generator_ChildPropName="GetRESERVATIONRows" msprop:Generator_ParentPropName="WORKSPACERow" />
-      <msdata:Relationship name="FK_RESERVAT_MAKES_MEMBERS" msdata:parent="MEMBERS" msdata:child="RESERVATION" msdata:parentkey="MEMBERID_" msdata:childkey="MEMBERID_" msprop:Generator_UserParentTable="MEMBERS" msprop:Generator_UserChildTable="RESERVATION" msprop:Generator_RelationVarName="relationFK_RESERVAT_MAKES_MEMBERS" msprop:Generator_ChildPropName="GetRESERVATIONRows" msprop:Generator_ParentPropName="MEMBERSRow" msprop:Generator_UserRelationName="FK_RESERVAT_MAKES_MEMBERS" />
-      <msdata:Relationship name="FK_RESERVED_INCLUDE_EQUIPMEN" msdata:parent="EQUIPMENT" msdata:child="RESERVED_EQUIPMENT" msdata:parentkey="EQUIPMENTID" msdata:childkey="EQUIPMENTID" msprop:Generator_UserParentTable="EQUIPMENT" msprop:Generator_UserChildTable="RESERVED_EQUIPMENT" msprop:Generator_RelationVarName="relationFK_RESERVED_INCLUDE_EQUIPMEN" msprop:Generator_ChildPropName="GetRESERVED_EQUIPMENTRows" msprop:Generator_ParentPropName="EQUIPMENTRow" msprop:Generator_UserRelationName="FK_RESERVED_INCLUDE_EQUIPMEN" />
-      <msdata:Relationship name="FK_RESERVED_INCLUDE2_RESERVAT" msdata:parent="RESERVATION" msdata:child="RESERVED_EQUIPMENT" msdata:parentkey="RESERVATIONID" msdata:childkey="RESERVATIONID" msprop:Generator_UserParentTable="RESERVATION" msprop:Generator_UserChildTable="RESERVED_EQUIPMENT" msprop:Generator_RelationVarName="relationFK_RESERVED_INCLUDE2_RESERVAT" msprop:Generator_ChildPropName="GetRESERVED_EQUIPMENTRows" msprop:Generator_ParentPropName="RESERVATIONRow" msprop:Generator_UserRelationName="FK_RESERVED_INCLUDE2_RESERVAT" />
-      <msdata:Relationship name="FK_WORKSPAC_CONTAINS_URBAN_HU" msdata:parent="URBAN_HUB" msdata:child="WORKSPACE" msdata:parentkey="HUBID" msdata:childkey="HUBID" msprop:Generator_UserParentTable="URBAN_HUB" msprop:Generator_UserChildTable="WORKSPACE" msprop:Generator_RelationVarName="relationFK_WORKSPAC_CONTAINS_URBAN_HU" msprop:Generator_ChildPropName="GetWORKSPACERows" msprop:Generator_ParentPropName="URBAN_HUBRow" msprop:Generator_UserRelationName="FK_WORKSPAC_CONTAINS_URBAN_HU" />
+      <msdata:Relationship name="FK_RESERVAT_BOOKED_WORKSPAC" msdata:parent="WORKSPACE" msdata:child="RESERVATION" msdata:parentkey="WORKSPACEID_" msdata:childkey="WORKSPACEID_" msprop:Generator_UserParentTable="WORKSPACE" msprop:Generator_UserChildTable="RESERVATION" msprop:Generator_RelationVarName="relationFK_RESERVAT_BOOKED_WORKSPAC" msprop:Generator_ChildPropName="GetRESERVATIONRows" msprop:Generator_ParentPropName="WORKSPACERow" msprop:Generator_UserRelationName="FK_RESERVAT_BOOKED_WORKSPAC" />
+      <msdata:Relationship name="FK_RESERVAT_MAKES_MEMBERS" msdata:parent="MEMBERS" msdata:child="RESERVATION" msdata:parentkey="MEMBERID_" msdata:childkey="MEMBERID_" msprop:Generator_UserParentTable="MEMBERS" msprop:Generator_UserChildTable="RESERVATION" msprop:Generator_RelationVarName="relationFK_RESERVAT_MAKES_MEMBERS" msprop:Generator_ChildPropName="GetRESERVATIONRows" msprop:Generator_UserRelationName="FK_RESERVAT_MAKES_MEMBERS" msprop:Generator_ParentPropName="MEMBERSRow" />
+      <msdata:Relationship name="FK_RESERVED_INCLUDE_EQUIPMEN" msdata:parent="EQUIPMENT" msdata:child="RESERVED_EQUIPMENT" msdata:parentkey="EQUIPMENTID" msdata:childkey="EQUIPMENTID" msprop:Generator_UserParentTable="EQUIPMENT" msprop:Generator_UserChildTable="RESERVED_EQUIPMENT" msprop:Generator_RelationVarName="relationFK_RESERVED_INCLUDE_EQUIPMEN" msprop:Generator_ChildPropName="GetRESERVED_EQUIPMENTRows" msprop:Generator_UserRelationName="FK_RESERVED_INCLUDE_EQUIPMEN" msprop:Generator_ParentPropName="EQUIPMENTRow" />
+      <msdata:Relationship name="FK_RESERVED_INCLUDE2_RESERVAT" msdata:parent="RESERVATION" msdata:child="RESERVED_EQUIPMENT" msdata:parentkey="RESERVATIONID" msdata:childkey="RESERVATIONID" msprop:Generator_UserParentTable="RESERVATION" msprop:Generator_UserChildTable="RESERVED_EQUIPMENT" msprop:Generator_RelationVarName="relationFK_RESERVED_INCLUDE2_RESERVAT" msprop:Generator_ChildPropName="GetRESERVED_EQUIPMENTRows" msprop:Generator_UserRelationName="FK_RESERVED_INCLUDE2_RESERVAT" msprop:Generator_ParentPropName="RESERVATIONRow" />
+      <msdata:Relationship name="FK_WORKSPAC_CONTAINS_URBAN_HU" msdata:parent="URBAN_HUB" msdata:child="WORKSPACE" msdata:parentkey="HUBID" msdata:childkey="HUBID" msprop:Generator_UserParentTable="URBAN_HUB" msprop:Generator_UserChildTable="WORKSPACE" msprop:Generator_RelationVarName="relationFK_WORKSPAC_CONTAINS_URBAN_HU" msprop:Generator_ChildPropName="GetWORKSPACERows" msprop:Generator_UserRelationName="FK_WORKSPAC_CONTAINS_URBAN_HU" msprop:Generator_ParentPropName="URBAN_HUBRow" />
     </xs:appinfo>
   </xs:annotation>
 </xs:schema>

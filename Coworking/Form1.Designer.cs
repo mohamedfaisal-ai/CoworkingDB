@@ -82,9 +82,25 @@
             this.label7 = new System.Windows.Forms.Label();
             this.label = new System.Windows.Forms.Label();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.Show = new System.Windows.Forms.Button();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.mEMBERSTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.MEMBERSTableAdapter();
             this.rESERVATIONBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rESERVATIONTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.RESERVATIONTableAdapter();
+            this.coworkingDBDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.rESERVATIONBindingSource2 = new System.Windows.Forms.BindingSource(this.components);
+            this.mEMBERSBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.coworkingDBDataSet1 = new Coworking.CoworkingDBDataSet();
+            this.rEPORTBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.rEPORTTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.REPORTTableAdapter();
+            this.coworkingDBDataSet2 = new Coworking.CoworkingDBDataSet();
+            this.rEPORTBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.fULLNAMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTARTTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.eNDTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTATUSDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.txt.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
@@ -93,7 +109,16 @@
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource1)).BeginInit();
+            this.tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSetBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).BeginInit();
             this.SuspendLayout();
             // 
             // txt
@@ -584,12 +609,45 @@
             // 
             // tabPage3
             // 
+            this.tabPage3.Controls.Add(this.Show);
+            this.tabPage3.Controls.Add(this.dataGridView2);
             this.tabPage3.Location = new System.Drawing.Point(4, 25);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(926, 436);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Reports";
             this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // Show
+            // 
+            this.Show.Location = new System.Drawing.Point(426, 393);
+            this.Show.Name = "Show";
+            this.Show.Size = new System.Drawing.Size(75, 23);
+            this.Show.TabIndex = 1;
+            this.Show.Text = "Show";
+            this.Show.UseVisualStyleBackColor = true;
+            this.Show.Click += new System.EventHandler(this.Show_Click);
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.AllowUserToDeleteRows = false;
+            this.dataGridView2.AutoGenerateColumns = false;
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.fULLNAMEDataGridViewTextBoxColumn1,
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1,
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1,
+            this.sTARTTIMEDataGridViewTextBoxColumn1,
+            this.eNDTIMEDataGridViewTextBoxColumn1,
+            this.sTATUSDataGridViewTextBoxColumn1});
+            this.dataGridView2.DataSource = this.rEPORTBindingSource1;
+            this.dataGridView2.Location = new System.Drawing.Point(3, 3);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.RowHeadersWidth = 51;
+            this.dataGridView2.RowTemplate.Height = 24;
+            this.dataGridView2.Size = new System.Drawing.Size(923, 369);
+            this.dataGridView2.TabIndex = 0;
+            this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
             // 
             // mEMBERSTableAdapter
             // 
@@ -603,6 +661,93 @@
             // rESERVATIONTableAdapter
             // 
             this.rESERVATIONTableAdapter.ClearBeforeFill = true;
+            // 
+            // coworkingDBDataSetBindingSource
+            // 
+            this.coworkingDBDataSetBindingSource.DataSource = this.coworkingDBDataSet;
+            this.coworkingDBDataSetBindingSource.Position = 0;
+            // 
+            // rESERVATIONBindingSource2
+            // 
+            this.rESERVATIONBindingSource2.DataMember = "RESERVATION";
+            this.rESERVATIONBindingSource2.DataSource = this.coworkingDBDataSetBindingSource;
+            // 
+            // mEMBERSBindingSource1
+            // 
+            this.mEMBERSBindingSource1.DataMember = "MEMBERS";
+            this.mEMBERSBindingSource1.DataSource = this.coworkingDBDataSetBindingSource;
+            // 
+            // coworkingDBDataSet1
+            // 
+            this.coworkingDBDataSet1.DataSetName = "CoworkingDBDataSet";
+            this.coworkingDBDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // rEPORTBindingSource
+            // 
+            this.rEPORTBindingSource.DataMember = "REPORT";
+            this.rEPORTBindingSource.DataSource = this.coworkingDBDataSet1;
+            // 
+            // rEPORTTableAdapter
+            // 
+            this.rEPORTTableAdapter.ClearBeforeFill = true;
+            // 
+            // coworkingDBDataSet2
+            // 
+            this.coworkingDBDataSet2.DataSetName = "CoworkingDBDataSet";
+            this.coworkingDBDataSet2.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // rEPORTBindingSource1
+            // 
+            this.rEPORTBindingSource1.DataMember = "REPORT";
+            this.rEPORTBindingSource1.DataSource = this.coworkingDBDataSet2;
+            // 
+            // fULLNAMEDataGridViewTextBoxColumn1
+            // 
+            this.fULLNAMEDataGridViewTextBoxColumn1.DataPropertyName = "FULLNAME";
+            this.fULLNAMEDataGridViewTextBoxColumn1.HeaderText = "FULLNAME";
+            this.fULLNAMEDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.fULLNAMEDataGridViewTextBoxColumn1.Name = "fULLNAMEDataGridViewTextBoxColumn1";
+            this.fULLNAMEDataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // cORPORATEAFFILIATIONDataGridViewTextBoxColumn1
+            // 
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1.DataPropertyName = "CORPORATEAFFILIATION";
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1.HeaderText = "CORPORATEAFFILIATION";
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1.Name = "cORPORATEAFFILIATIONDataGridViewTextBoxColumn1";
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // rESERVATIONDATEDataGridViewTextBoxColumn1
+            // 
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1.DataPropertyName = "RESERVATIONDATE";
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1.HeaderText = "RESERVATIONDATE";
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1.Name = "rESERVATIONDATEDataGridViewTextBoxColumn1";
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // sTARTTIMEDataGridViewTextBoxColumn1
+            // 
+            this.sTARTTIMEDataGridViewTextBoxColumn1.DataPropertyName = "STARTTIME";
+            this.sTARTTIMEDataGridViewTextBoxColumn1.HeaderText = "STARTTIME";
+            this.sTARTTIMEDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.sTARTTIMEDataGridViewTextBoxColumn1.Name = "sTARTTIMEDataGridViewTextBoxColumn1";
+            this.sTARTTIMEDataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // eNDTIMEDataGridViewTextBoxColumn1
+            // 
+            this.eNDTIMEDataGridViewTextBoxColumn1.DataPropertyName = "ENDTIME";
+            this.eNDTIMEDataGridViewTextBoxColumn1.HeaderText = "ENDTIME";
+            this.eNDTIMEDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.eNDTIMEDataGridViewTextBoxColumn1.Name = "eNDTIMEDataGridViewTextBoxColumn1";
+            this.eNDTIMEDataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // sTATUSDataGridViewTextBoxColumn1
+            // 
+            this.sTATUSDataGridViewTextBoxColumn1.DataPropertyName = "STATUS";
+            this.sTATUSDataGridViewTextBoxColumn1.HeaderText = "STATUS";
+            this.sTATUSDataGridViewTextBoxColumn1.MinimumWidth = 6;
+            this.sTATUSDataGridViewTextBoxColumn1.Name = "sTATUSDataGridViewTextBoxColumn1";
+            this.sTATUSDataGridViewTextBoxColumn1.Width = 125;
             // 
             // Form1
             // 
@@ -623,7 +768,16 @@
             this.tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource1)).EndInit();
+            this.tabPage3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSetBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -686,6 +840,22 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.TextBox txtTOTALHOURS;
         private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Button Show;
+        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.BindingSource rESERVATIONBindingSource2;
+        private System.Windows.Forms.BindingSource coworkingDBDataSetBindingSource;
+        private System.Windows.Forms.BindingSource mEMBERSBindingSource1;
+        private CoworkingDBDataSet coworkingDBDataSet1;
+        private System.Windows.Forms.BindingSource rEPORTBindingSource;
+        private CoworkingDBDataSetTableAdapters.REPORTTableAdapter rEPORTTableAdapter;
+        private CoworkingDBDataSet coworkingDBDataSet2;
+        private System.Windows.Forms.BindingSource rEPORTBindingSource1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn fULLNAMEDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cORPORATEAFFILIATIONDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn rESERVATIONDATEDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn sTARTTIMEDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn eNDTIMEDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn sTATUSDataGridViewTextBoxColumn1;
     }
 }
 
