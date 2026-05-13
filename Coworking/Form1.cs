@@ -26,7 +26,9 @@ namespace Coworking
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
-            
+            // TODO: This line of code loads data into the 'coworkingDBDataSet.WORKSPACE' table. You can move, or remove it, as needed.
+           
+
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -158,6 +160,69 @@ namespace Coworking
 
         private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+        }
+
+        private void showWorkspace_Click(object sender, EventArgs e)
+        {
+            this.wORKSPACETableAdapter.Fill(this.coworkingDBDataSet.WORKSPACE);
+        }
+
+        private void label16_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addWorkspace_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "INSERT INTO WORKSPACE VALUES ('" + hubId_input.Text + "','" +
+                                        workspaceId_input.Text + "','" + workspaceType_input.Text + "','" + hourlyInput.Text +
+                                         "','" + dailyInput.Text + "','" + availability_input.Checked + "')";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Added has been successful");
+        }
+
+        private void updateWorkspace_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "UPDATE WORKSPACE SET " +
+                                     "HUBID = '" + hubId_input.Text + "', " +
+                                     "WORKSPACETYPE = '" + workspaceType_input.Text + "', " +
+                                     "HOURLYRATE = '" + hourlyInput.Text + "', " +
+                                     "DAILYRATE = '" + dailyInput.Text + "', " +
+                                     "AVAILABILITYSTATUS = '" + availability_input.Checked + "' " +
+                                     "WHERE WORKSPACEID_= '" + workspaceId_input.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Updated has been successful");
+        }
+
+        private void deleteWorkspace_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            // DELETE ALL RESERVED EQUIPMENET TO DELETE THE RESERVEATIONS TO BE ABLE TO DELETE A WORKSPACE BECAUSE FORGEIN KEY
+            sqlCommand.CommandText = "DELETE FROM RESERVED_EQUIPMENT WHERE RESERVATIONID IN (SELECT RESERVATIONID FROM RESERVATION WHERE WORKSPACEID_ = '" + workspaceId_input.Text + "')";
+            sqlCommand.ExecuteNonQuery();
+
+            // DELETE ALL RESERVATIONS OF THAT WORKSPACE BEC OF FORGEIN KEYy
+            sqlCommand.CommandText = "DELETE FROM RESERVATION WHERE WORKSPACEID_ = '" + workspaceId_input.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+
+            // FAINLLYYY!!!!! DELETE THE WORKSPACE
+            sqlCommand.CommandText = "DELETE FROM WORKSPACE WHERE WORKSPACEID_= '" + workspaceId_input.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Deleted has been successful");
         }
     }
 }

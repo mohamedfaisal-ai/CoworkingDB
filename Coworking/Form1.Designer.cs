@@ -84,6 +84,32 @@
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.Show = new System.Windows.Forms.Button();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
+            this.fULLNAMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.rESERVATIONDATEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTARTTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.eNDTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.sTATUSDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.rEPORTBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.coworkingDBDataSet2 = new Coworking.CoworkingDBDataSet();
+            this.tabPage4 = new System.Windows.Forms.TabPage();
+            this.label16 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.showWorkspace = new System.Windows.Forms.Button();
+            this.deleteWorkspace = new System.Windows.Forms.Button();
+            this.updateWorkspace = new System.Windows.Forms.Button();
+            this.addWorkspace = new System.Windows.Forms.Button();
+            this.wORKSPACEDataGridView = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewCheckBoxColumn1 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.wORKSPACEBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.mEMBERSTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.MEMBERSTableAdapter();
             this.rESERVATIONBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rESERVATIONTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.RESERVATIONTableAdapter();
@@ -93,14 +119,15 @@
             this.coworkingDBDataSet1 = new Coworking.CoworkingDBDataSet();
             this.rEPORTBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.rEPORTTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.REPORTTableAdapter();
-            this.coworkingDBDataSet2 = new Coworking.CoworkingDBDataSet();
-            this.rEPORTBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.fULLNAMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.rESERVATIONDATEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.sTARTTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.eNDTIMEDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.sTATUSDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.wORKSPACETableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.WORKSPACETableAdapter();
+            this.tableAdapterManager = new Coworking.CoworkingDBDataSetTableAdapters.TableAdapterManager();
+            this.label11 = new System.Windows.Forms.Label();
+            this.availability_input = new System.Windows.Forms.CheckBox();
+            this.dailyInput = new System.Windows.Forms.TextBox();
+            this.hourlyInput = new System.Windows.Forms.TextBox();
+            this.workspaceType_input = new System.Windows.Forms.TextBox();
+            this.workspaceId_input = new System.Windows.Forms.TextBox();
+            this.hubId_input = new System.Windows.Forms.TextBox();
             this.txt.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
@@ -111,14 +138,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource1)).BeginInit();
             this.tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).BeginInit();
+            this.tabPage4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.wORKSPACEDataGridView)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wORKSPACEBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSetBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).BeginInit();
             this.SuspendLayout();
             // 
             // txt
@@ -126,10 +156,12 @@
             this.txt.Controls.Add(this.tabPage1);
             this.txt.Controls.Add(this.tabPage2);
             this.txt.Controls.Add(this.tabPage3);
-            this.txt.Location = new System.Drawing.Point(0, 3);
+            this.txt.Controls.Add(this.tabPage4);
+            this.txt.Location = new System.Drawing.Point(0, 2);
+            this.txt.Margin = new System.Windows.Forms.Padding(2);
             this.txt.Name = "txt";
             this.txt.SelectedIndex = 0;
-            this.txt.Size = new System.Drawing.Size(934, 465);
+            this.txt.Size = new System.Drawing.Size(700, 378);
             this.txt.TabIndex = 0;
             // 
             // tabPage1
@@ -147,10 +179,11 @@
             this.tabPage1.Controls.Add(this.label3);
             this.tabPage1.Controls.Add(this.label2);
             this.tabPage1.Controls.Add(this.label1);
-            this.tabPage1.Location = new System.Drawing.Point(4, 25);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(926, 436);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
+            this.tabPage1.Size = new System.Drawing.Size(692, 352);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Members";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -165,11 +198,12 @@
             this.cORPORATEAFFILIATIONDataGridViewTextBoxColumn,
             this.dIGITALIDDataGridViewTextBoxColumn});
             this.dgvMembers.DataSource = this.mEMBERSBindingSource;
-            this.dgvMembers.Location = new System.Drawing.Point(256, 6);
+            this.dgvMembers.Location = new System.Drawing.Point(192, 5);
+            this.dgvMembers.Margin = new System.Windows.Forms.Padding(2);
             this.dgvMembers.Name = "dgvMembers";
             this.dgvMembers.RowHeadersWidth = 51;
             this.dgvMembers.RowTemplate.Height = 24;
-            this.dgvMembers.Size = new System.Drawing.Size(664, 370);
+            this.dgvMembers.Size = new System.Drawing.Size(498, 301);
             this.dgvMembers.TabIndex = 12;
             // 
             // mEMBERIDDataGridViewTextBoxColumn
@@ -216,9 +250,10 @@
             // 
             // btnShowMember
             // 
-            this.btnShowMember.Location = new System.Drawing.Point(765, 382);
+            this.btnShowMember.Location = new System.Drawing.Point(574, 310);
+            this.btnShowMember.Margin = new System.Windows.Forms.Padding(2);
             this.btnShowMember.Name = "btnShowMember";
-            this.btnShowMember.Size = new System.Drawing.Size(75, 23);
+            this.btnShowMember.Size = new System.Drawing.Size(56, 19);
             this.btnShowMember.TabIndex = 11;
             this.btnShowMember.Text = "Show";
             this.btnShowMember.UseVisualStyleBackColor = true;
@@ -226,9 +261,10 @@
             // 
             // btnUpdateMember
             // 
-            this.btnUpdateMember.Location = new System.Drawing.Point(521, 382);
+            this.btnUpdateMember.Location = new System.Drawing.Point(391, 310);
+            this.btnUpdateMember.Margin = new System.Windows.Forms.Padding(2);
             this.btnUpdateMember.Name = "btnUpdateMember";
-            this.btnUpdateMember.Size = new System.Drawing.Size(75, 23);
+            this.btnUpdateMember.Size = new System.Drawing.Size(56, 19);
             this.btnUpdateMember.TabIndex = 10;
             this.btnUpdateMember.Text = "Update";
             this.btnUpdateMember.UseVisualStyleBackColor = true;
@@ -236,9 +272,10 @@
             // 
             // btnDeleteMember
             // 
-            this.btnDeleteMember.Location = new System.Drawing.Point(289, 382);
+            this.btnDeleteMember.Location = new System.Drawing.Point(217, 310);
+            this.btnDeleteMember.Margin = new System.Windows.Forms.Padding(2);
             this.btnDeleteMember.Name = "btnDeleteMember";
-            this.btnDeleteMember.Size = new System.Drawing.Size(75, 23);
+            this.btnDeleteMember.Size = new System.Drawing.Size(56, 19);
             this.btnDeleteMember.TabIndex = 9;
             this.btnDeleteMember.Text = "Delete";
             this.btnDeleteMember.UseVisualStyleBackColor = true;
@@ -246,9 +283,10 @@
             // 
             // btnInsertMember
             // 
-            this.btnInsertMember.Location = new System.Drawing.Point(66, 382);
+            this.btnInsertMember.Location = new System.Drawing.Point(50, 310);
+            this.btnInsertMember.Margin = new System.Windows.Forms.Padding(2);
             this.btnInsertMember.Name = "btnInsertMember";
-            this.btnInsertMember.Size = new System.Drawing.Size(75, 23);
+            this.btnInsertMember.Size = new System.Drawing.Size(56, 19);
             this.btnInsertMember.TabIndex = 8;
             this.btnInsertMember.Text = "Insert";
             this.btnInsertMember.UseVisualStyleBackColor = true;
@@ -256,65 +294,73 @@
             // 
             // txtDigitalID
             // 
-            this.txtDigitalID.Location = new System.Drawing.Point(150, 211);
+            this.txtDigitalID.Location = new System.Drawing.Point(112, 171);
+            this.txtDigitalID.Margin = new System.Windows.Forms.Padding(2);
             this.txtDigitalID.Name = "txtDigitalID";
-            this.txtDigitalID.Size = new System.Drawing.Size(100, 22);
+            this.txtDigitalID.Size = new System.Drawing.Size(76, 20);
             this.txtDigitalID.TabIndex = 7;
             // 
             // txtCorporate
             // 
-            this.txtCorporate.Location = new System.Drawing.Point(150, 174);
+            this.txtCorporate.Location = new System.Drawing.Point(112, 141);
+            this.txtCorporate.Margin = new System.Windows.Forms.Padding(2);
             this.txtCorporate.Name = "txtCorporate";
-            this.txtCorporate.Size = new System.Drawing.Size(100, 22);
+            this.txtCorporate.Size = new System.Drawing.Size(76, 20);
             this.txtCorporate.TabIndex = 6;
             // 
             // txtFullName
             // 
-            this.txtFullName.Location = new System.Drawing.Point(150, 133);
+            this.txtFullName.Location = new System.Drawing.Point(112, 108);
+            this.txtFullName.Margin = new System.Windows.Forms.Padding(2);
             this.txtFullName.Name = "txtFullName";
-            this.txtFullName.Size = new System.Drawing.Size(100, 22);
+            this.txtFullName.Size = new System.Drawing.Size(76, 20);
             this.txtFullName.TabIndex = 5;
             // 
             // txtMemberID
             // 
-            this.txtMemberID.Location = new System.Drawing.Point(150, 95);
+            this.txtMemberID.Location = new System.Drawing.Point(112, 77);
+            this.txtMemberID.Margin = new System.Windows.Forms.Padding(2);
             this.txtMemberID.Name = "txtMemberID";
-            this.txtMemberID.Size = new System.Drawing.Size(100, 22);
+            this.txtMemberID.Size = new System.Drawing.Size(76, 20);
             this.txtMemberID.TabIndex = 4;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(20, 211);
+            this.label4.Location = new System.Drawing.Point(15, 171);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(61, 16);
+            this.label4.Size = new System.Drawing.Size(50, 13);
             this.label4.TabIndex = 3;
             this.label4.Text = "Digital ID";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(20, 174);
+            this.label3.Location = new System.Drawing.Point(15, 141);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(126, 16);
+            this.label3.Size = new System.Drawing.Size(101, 13);
             this.label3.TabIndex = 2;
             this.label3.Text = "Corporate Affiliation ";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(20, 133);
+            this.label2.Location = new System.Drawing.Point(15, 108);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(71, 16);
+            this.label2.Size = new System.Drawing.Size(57, 13);
             this.label2.TabIndex = 1;
             this.label2.Text = "Full Name ";
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(20, 95);
+            this.label1.Location = new System.Drawing.Point(15, 77);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(73, 16);
+            this.label1.Size = new System.Drawing.Size(59, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Member ID";
             // 
@@ -341,75 +387,84 @@
             this.tabPage2.Controls.Add(this.labe12);
             this.tabPage2.Controls.Add(this.label7);
             this.tabPage2.Controls.Add(this.label);
-            this.tabPage2.Location = new System.Drawing.Point(4, 25);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(926, 436);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(2);
+            this.tabPage2.Size = new System.Drawing.Size(692, 352);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Reservations";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // txtTOTALHOURS
             // 
-            this.txtTOTALHOURS.Location = new System.Drawing.Point(148, 275);
+            this.txtTOTALHOURS.Location = new System.Drawing.Point(111, 223);
+            this.txtTOTALHOURS.Margin = new System.Windows.Forms.Padding(2);
             this.txtTOTALHOURS.Name = "txtTOTALHOURS";
-            this.txtTOTALHOURS.Size = new System.Drawing.Size(100, 22);
+            this.txtTOTALHOURS.Size = new System.Drawing.Size(76, 20);
             this.txtTOTALHOURS.TabIndex = 33;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(18, 275);
+            this.label10.Location = new System.Drawing.Point(14, 223);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(77, 16);
+            this.label10.Size = new System.Drawing.Size(62, 13);
             this.label10.TabIndex = 32;
             this.label10.Text = "Total Hours";
             // 
             // txtSTATUS
             // 
-            this.txtSTATUS.Location = new System.Drawing.Point(148, 313);
+            this.txtSTATUS.Location = new System.Drawing.Point(111, 254);
+            this.txtSTATUS.Margin = new System.Windows.Forms.Padding(2);
             this.txtSTATUS.Name = "txtSTATUS";
-            this.txtSTATUS.Size = new System.Drawing.Size(100, 22);
+            this.txtSTATUS.Size = new System.Drawing.Size(76, 20);
             this.txtSTATUS.TabIndex = 31;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(18, 313);
+            this.label8.Location = new System.Drawing.Point(14, 254);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(44, 16);
+            this.label8.Size = new System.Drawing.Size(37, 13);
             this.label8.TabIndex = 30;
             this.label8.Text = "Status";
             // 
             // txtENDTIME
             // 
-            this.txtENDTIME.Location = new System.Drawing.Point(148, 236);
+            this.txtENDTIME.Location = new System.Drawing.Point(111, 192);
+            this.txtENDTIME.Margin = new System.Windows.Forms.Padding(2);
             this.txtENDTIME.Name = "txtENDTIME";
-            this.txtENDTIME.Size = new System.Drawing.Size(100, 22);
+            this.txtENDTIME.Size = new System.Drawing.Size(76, 20);
             this.txtENDTIME.TabIndex = 29;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(18, 236);
+            this.label9.Location = new System.Drawing.Point(14, 192);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(65, 16);
+            this.label9.Size = new System.Drawing.Size(52, 13);
             this.label9.TabIndex = 28;
             this.label9.Text = "End Time";
             // 
             // txtSTARTTIME
             // 
-            this.txtSTARTTIME.Location = new System.Drawing.Point(148, 199);
+            this.txtSTARTTIME.Location = new System.Drawing.Point(111, 162);
+            this.txtSTARTTIME.Margin = new System.Windows.Forms.Padding(2);
             this.txtSTARTTIME.Name = "txtSTARTTIME";
-            this.txtSTARTTIME.Size = new System.Drawing.Size(100, 22);
+            this.txtSTARTTIME.Size = new System.Drawing.Size(76, 20);
             this.txtSTARTTIME.TabIndex = 27;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(18, 199);
+            this.label6.Location = new System.Drawing.Point(14, 162);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(68, 16);
+            this.label6.Size = new System.Drawing.Size(55, 13);
             this.label6.TabIndex = 26;
             this.label6.Text = "Start Time";
             // 
@@ -427,11 +482,12 @@
             this.tOTALHOURSDataGridViewTextBoxColumn,
             this.sTATUSDataGridViewTextBoxColumn});
             this.dataGridView1.DataSource = this.rESERVATIONBindingSource1;
-            this.dataGridView1.Location = new System.Drawing.Point(254, 6);
+            this.dataGridView1.Location = new System.Drawing.Point(190, 5);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(664, 367);
+            this.dataGridView1.Size = new System.Drawing.Size(498, 298);
             this.dataGridView1.TabIndex = 25;
             // 
             // wORKSPACEIDDataGridViewTextBoxColumn
@@ -505,9 +561,10 @@
             // 
             // btnRESERVATIONShow
             // 
-            this.btnRESERVATIONShow.Location = new System.Drawing.Point(763, 379);
+            this.btnRESERVATIONShow.Location = new System.Drawing.Point(572, 308);
+            this.btnRESERVATIONShow.Margin = new System.Windows.Forms.Padding(2);
             this.btnRESERVATIONShow.Name = "btnRESERVATIONShow";
-            this.btnRESERVATIONShow.Size = new System.Drawing.Size(75, 23);
+            this.btnRESERVATIONShow.Size = new System.Drawing.Size(56, 19);
             this.btnRESERVATIONShow.TabIndex = 24;
             this.btnRESERVATIONShow.Text = "Show";
             this.btnRESERVATIONShow.UseVisualStyleBackColor = true;
@@ -515,9 +572,10 @@
             // 
             // btnRESERVATIONUpdate
             // 
-            this.btnRESERVATIONUpdate.Location = new System.Drawing.Point(519, 379);
+            this.btnRESERVATIONUpdate.Location = new System.Drawing.Point(389, 308);
+            this.btnRESERVATIONUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.btnRESERVATIONUpdate.Name = "btnRESERVATIONUpdate";
-            this.btnRESERVATIONUpdate.Size = new System.Drawing.Size(75, 23);
+            this.btnRESERVATIONUpdate.Size = new System.Drawing.Size(56, 19);
             this.btnRESERVATIONUpdate.TabIndex = 23;
             this.btnRESERVATIONUpdate.Text = "Update";
             this.btnRESERVATIONUpdate.UseVisualStyleBackColor = true;
@@ -525,9 +583,10 @@
             // 
             // btnRESERVATIONDelete
             // 
-            this.btnRESERVATIONDelete.Location = new System.Drawing.Point(287, 379);
+            this.btnRESERVATIONDelete.Location = new System.Drawing.Point(215, 308);
+            this.btnRESERVATIONDelete.Margin = new System.Windows.Forms.Padding(2);
             this.btnRESERVATIONDelete.Name = "btnRESERVATIONDelete";
-            this.btnRESERVATIONDelete.Size = new System.Drawing.Size(75, 23);
+            this.btnRESERVATIONDelete.Size = new System.Drawing.Size(56, 19);
             this.btnRESERVATIONDelete.TabIndex = 22;
             this.btnRESERVATIONDelete.Text = "Delete";
             this.btnRESERVATIONDelete.UseVisualStyleBackColor = true;
@@ -535,9 +594,10 @@
             // 
             // btnRESERVATIONInsert
             // 
-            this.btnRESERVATIONInsert.Location = new System.Drawing.Point(64, 379);
+            this.btnRESERVATIONInsert.Location = new System.Drawing.Point(48, 308);
+            this.btnRESERVATIONInsert.Margin = new System.Windows.Forms.Padding(2);
             this.btnRESERVATIONInsert.Name = "btnRESERVATIONInsert";
-            this.btnRESERVATIONInsert.Size = new System.Drawing.Size(75, 23);
+            this.btnRESERVATIONInsert.Size = new System.Drawing.Size(56, 19);
             this.btnRESERVATIONInsert.TabIndex = 21;
             this.btnRESERVATIONInsert.Text = "Insert";
             this.btnRESERVATIONInsert.UseVisualStyleBackColor = true;
@@ -545,65 +605,73 @@
             // 
             // txtRESERVATIONDATE
             // 
-            this.txtRESERVATIONDATE.Location = new System.Drawing.Point(148, 160);
+            this.txtRESERVATIONDATE.Location = new System.Drawing.Point(111, 130);
+            this.txtRESERVATIONDATE.Margin = new System.Windows.Forms.Padding(2);
             this.txtRESERVATIONDATE.Name = "txtRESERVATIONDATE";
-            this.txtRESERVATIONDATE.Size = new System.Drawing.Size(100, 22);
+            this.txtRESERVATIONDATE.Size = new System.Drawing.Size(76, 20);
             this.txtRESERVATIONDATE.TabIndex = 20;
             // 
             // txtRESERVATIONID
             // 
-            this.txtRESERVATIONID.Location = new System.Drawing.Point(148, 123);
+            this.txtRESERVATIONID.Location = new System.Drawing.Point(111, 100);
+            this.txtRESERVATIONID.Margin = new System.Windows.Forms.Padding(2);
             this.txtRESERVATIONID.Name = "txtRESERVATIONID";
-            this.txtRESERVATIONID.Size = new System.Drawing.Size(100, 22);
+            this.txtRESERVATIONID.Size = new System.Drawing.Size(76, 20);
             this.txtRESERVATIONID.TabIndex = 19;
             // 
             // tetMEMBERIDFK
             // 
-            this.tetMEMBERIDFK.Location = new System.Drawing.Point(148, 82);
+            this.tetMEMBERIDFK.Location = new System.Drawing.Point(111, 67);
+            this.tetMEMBERIDFK.Margin = new System.Windows.Forms.Padding(2);
             this.tetMEMBERIDFK.Name = "tetMEMBERIDFK";
-            this.tetMEMBERIDFK.Size = new System.Drawing.Size(100, 22);
+            this.tetMEMBERIDFK.Size = new System.Drawing.Size(76, 20);
             this.tetMEMBERIDFK.TabIndex = 18;
             // 
             // txtWORKSPACEID
             // 
-            this.txtWORKSPACEID.Location = new System.Drawing.Point(148, 44);
+            this.txtWORKSPACEID.Location = new System.Drawing.Point(111, 36);
+            this.txtWORKSPACEID.Margin = new System.Windows.Forms.Padding(2);
             this.txtWORKSPACEID.Name = "txtWORKSPACEID";
-            this.txtWORKSPACEID.Size = new System.Drawing.Size(100, 22);
+            this.txtWORKSPACEID.Size = new System.Drawing.Size(76, 20);
             this.txtWORKSPACEID.TabIndex = 17;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(18, 160);
+            this.label5.Location = new System.Drawing.Point(14, 130);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(110, 16);
+            this.label5.Size = new System.Drawing.Size(88, 13);
             this.label5.TabIndex = 16;
             this.label5.Text = "Reservation data";
             // 
             // labe12
             // 
             this.labe12.AutoSize = true;
-            this.labe12.Location = new System.Drawing.Point(18, 123);
+            this.labe12.Location = new System.Drawing.Point(14, 100);
+            this.labe12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.labe12.Name = "labe12";
-            this.labe12.Size = new System.Drawing.Size(94, 16);
+            this.labe12.Size = new System.Drawing.Size(76, 13);
             this.labe12.TabIndex = 15;
             this.labe12.Text = "Reservation Id";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(18, 82);
+            this.label7.Location = new System.Drawing.Point(14, 67);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(71, 16);
+            this.label7.Size = new System.Drawing.Size(57, 13);
             this.label7.TabIndex = 14;
             this.label7.Text = "Member Id";
             // 
             // label
             // 
             this.label.AutoSize = true;
-            this.label.Location = new System.Drawing.Point(18, 44);
+            this.label.Location = new System.Drawing.Point(14, 36);
+            this.label.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label.Name = "label";
-            this.label.Size = new System.Drawing.Size(91, 16);
+            this.label.Size = new System.Drawing.Size(74, 13);
             this.label.TabIndex = 13;
             this.label.Text = "Workspace Id";
             // 
@@ -611,18 +679,20 @@
             // 
             this.tabPage3.Controls.Add(this.Show);
             this.tabPage3.Controls.Add(this.dataGridView2);
-            this.tabPage3.Location = new System.Drawing.Point(4, 25);
+            this.tabPage3.Location = new System.Drawing.Point(4, 22);
+            this.tabPage3.Margin = new System.Windows.Forms.Padding(2);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Size = new System.Drawing.Size(926, 436);
+            this.tabPage3.Size = new System.Drawing.Size(692, 352);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Reports";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
             // Show
             // 
-            this.Show.Location = new System.Drawing.Point(426, 393);
+            this.Show.Location = new System.Drawing.Point(320, 319);
+            this.Show.Margin = new System.Windows.Forms.Padding(2);
             this.Show.Name = "Show";
-            this.Show.Size = new System.Drawing.Size(75, 23);
+            this.Show.Size = new System.Drawing.Size(56, 19);
             this.Show.TabIndex = 1;
             this.Show.Text = "Show";
             this.Show.UseVisualStyleBackColor = true;
@@ -641,65 +711,14 @@
             this.eNDTIMEDataGridViewTextBoxColumn1,
             this.sTATUSDataGridViewTextBoxColumn1});
             this.dataGridView2.DataSource = this.rEPORTBindingSource1;
-            this.dataGridView2.Location = new System.Drawing.Point(3, 3);
+            this.dataGridView2.Location = new System.Drawing.Point(2, 2);
+            this.dataGridView2.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.RowHeadersWidth = 51;
             this.dataGridView2.RowTemplate.Height = 24;
-            this.dataGridView2.Size = new System.Drawing.Size(923, 369);
+            this.dataGridView2.Size = new System.Drawing.Size(692, 300);
             this.dataGridView2.TabIndex = 0;
             this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
-            // 
-            // mEMBERSTableAdapter
-            // 
-            this.mEMBERSTableAdapter.ClearBeforeFill = true;
-            // 
-            // rESERVATIONBindingSource
-            // 
-            this.rESERVATIONBindingSource.DataMember = "RESERVATION";
-            this.rESERVATIONBindingSource.DataSource = this.coworkingDBDataSet;
-            // 
-            // rESERVATIONTableAdapter
-            // 
-            this.rESERVATIONTableAdapter.ClearBeforeFill = true;
-            // 
-            // coworkingDBDataSetBindingSource
-            // 
-            this.coworkingDBDataSetBindingSource.DataSource = this.coworkingDBDataSet;
-            this.coworkingDBDataSetBindingSource.Position = 0;
-            // 
-            // rESERVATIONBindingSource2
-            // 
-            this.rESERVATIONBindingSource2.DataMember = "RESERVATION";
-            this.rESERVATIONBindingSource2.DataSource = this.coworkingDBDataSetBindingSource;
-            // 
-            // mEMBERSBindingSource1
-            // 
-            this.mEMBERSBindingSource1.DataMember = "MEMBERS";
-            this.mEMBERSBindingSource1.DataSource = this.coworkingDBDataSetBindingSource;
-            // 
-            // coworkingDBDataSet1
-            // 
-            this.coworkingDBDataSet1.DataSetName = "CoworkingDBDataSet";
-            this.coworkingDBDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // rEPORTBindingSource
-            // 
-            this.rEPORTBindingSource.DataMember = "REPORT";
-            this.rEPORTBindingSource.DataSource = this.coworkingDBDataSet1;
-            // 
-            // rEPORTTableAdapter
-            // 
-            this.rEPORTTableAdapter.ClearBeforeFill = true;
-            // 
-            // coworkingDBDataSet2
-            // 
-            this.coworkingDBDataSet2.DataSetName = "CoworkingDBDataSet";
-            this.coworkingDBDataSet2.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // rEPORTBindingSource1
-            // 
-            this.rEPORTBindingSource1.DataMember = "REPORT";
-            this.rEPORTBindingSource1.DataSource = this.coworkingDBDataSet2;
             // 
             // fULLNAMEDataGridViewTextBoxColumn1
             // 
@@ -749,12 +768,305 @@
             this.sTATUSDataGridViewTextBoxColumn1.Name = "sTATUSDataGridViewTextBoxColumn1";
             this.sTATUSDataGridViewTextBoxColumn1.Width = 125;
             // 
+            // rEPORTBindingSource1
+            // 
+            this.rEPORTBindingSource1.DataMember = "REPORT";
+            this.rEPORTBindingSource1.DataSource = this.coworkingDBDataSet2;
+            // 
+            // coworkingDBDataSet2
+            // 
+            this.coworkingDBDataSet2.DataSetName = "CoworkingDBDataSet";
+            this.coworkingDBDataSet2.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // tabPage4
+            // 
+            this.tabPage4.AutoScroll = true;
+            this.tabPage4.Controls.Add(this.hubId_input);
+            this.tabPage4.Controls.Add(this.workspaceId_input);
+            this.tabPage4.Controls.Add(this.workspaceType_input);
+            this.tabPage4.Controls.Add(this.hourlyInput);
+            this.tabPage4.Controls.Add(this.dailyInput);
+            this.tabPage4.Controls.Add(this.availability_input);
+            this.tabPage4.Controls.Add(this.label11);
+            this.tabPage4.Controls.Add(this.label16);
+            this.tabPage4.Controls.Add(this.label15);
+            this.tabPage4.Controls.Add(this.label14);
+            this.tabPage4.Controls.Add(this.label13);
+            this.tabPage4.Controls.Add(this.label12);
+            this.tabPage4.Controls.Add(this.showWorkspace);
+            this.tabPage4.Controls.Add(this.deleteWorkspace);
+            this.tabPage4.Controls.Add(this.updateWorkspace);
+            this.tabPage4.Controls.Add(this.addWorkspace);
+            this.tabPage4.Controls.Add(this.wORKSPACEDataGridView);
+            this.tabPage4.Location = new System.Drawing.Point(4, 22);
+            this.tabPage4.Name = "tabPage4";
+            this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage4.Size = new System.Drawing.Size(692, 352);
+            this.tabPage4.TabIndex = 3;
+            this.tabPage4.Text = "WorkSpace";
+            this.tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(20, 184);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(87, 13);
+            this.label16.TabIndex = 23;
+            this.label16.Text = "Avaliability status";
+            this.label16.Click += new System.EventHandler(this.label16_Click);
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(22, 151);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(56, 13);
+            this.label15.TabIndex = 22;
+            this.label15.Text = "Daily Rate";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(20, 123);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(58, 13);
+            this.label14.TabIndex = 21;
+            this.label14.Text = "Hourly rate";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(18, 94);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(89, 13);
+            this.label13.TabIndex = 20;
+            this.label13.Text = "Workspace Type";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(20, 68);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(79, 13);
+            this.label12.TabIndex = 19;
+            this.label12.Text = "Workspace ID:";
+            // 
+            // showWorkspace
+            // 
+            this.showWorkspace.Location = new System.Drawing.Point(525, 305);
+            this.showWorkspace.Name = "showWorkspace";
+            this.showWorkspace.Size = new System.Drawing.Size(62, 21);
+            this.showWorkspace.TabIndex = 16;
+            this.showWorkspace.Text = "Show";
+            this.showWorkspace.UseVisualStyleBackColor = true;
+            this.showWorkspace.Click += new System.EventHandler(this.showWorkspace_Click);
+            // 
+            // deleteWorkspace
+            // 
+            this.deleteWorkspace.Location = new System.Drawing.Point(381, 305);
+            this.deleteWorkspace.Name = "deleteWorkspace";
+            this.deleteWorkspace.Size = new System.Drawing.Size(62, 21);
+            this.deleteWorkspace.TabIndex = 15;
+            this.deleteWorkspace.Text = "Delete";
+            this.deleteWorkspace.UseVisualStyleBackColor = true;
+            this.deleteWorkspace.Click += new System.EventHandler(this.deleteWorkspace_Click);
+            // 
+            // updateWorkspace
+            // 
+            this.updateWorkspace.Location = new System.Drawing.Point(223, 305);
+            this.updateWorkspace.Name = "updateWorkspace";
+            this.updateWorkspace.Size = new System.Drawing.Size(62, 21);
+            this.updateWorkspace.TabIndex = 14;
+            this.updateWorkspace.Text = "Update";
+            this.updateWorkspace.UseVisualStyleBackColor = true;
+            this.updateWorkspace.Click += new System.EventHandler(this.updateWorkspace_Click);
+            // 
+            // addWorkspace
+            // 
+            this.addWorkspace.Location = new System.Drawing.Point(82, 305);
+            this.addWorkspace.Name = "addWorkspace";
+            this.addWorkspace.Size = new System.Drawing.Size(62, 21);
+            this.addWorkspace.TabIndex = 13;
+            this.addWorkspace.Text = "Add";
+            this.addWorkspace.UseVisualStyleBackColor = true;
+            this.addWorkspace.Click += new System.EventHandler(this.addWorkspace_Click);
+            // 
+            // wORKSPACEDataGridView
+            // 
+            this.wORKSPACEDataGridView.AutoGenerateColumns = false;
+            this.wORKSPACEDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.wORKSPACEDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn3,
+            this.dataGridViewTextBoxColumn4,
+            this.dataGridViewTextBoxColumn5,
+            this.dataGridViewCheckBoxColumn1});
+            this.wORKSPACEDataGridView.DataSource = this.wORKSPACEBindingSource;
+            this.wORKSPACEDataGridView.Location = new System.Drawing.Point(252, 6);
+            this.wORKSPACEDataGridView.Name = "wORKSPACEDataGridView";
+            this.wORKSPACEDataGridView.Size = new System.Drawing.Size(440, 236);
+            this.wORKSPACEDataGridView.TabIndex = 0;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.DataPropertyName = "HUBID";
+            this.dataGridViewTextBoxColumn1.HeaderText = "HUBID";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.DataPropertyName = "WORKSPACEID_";
+            this.dataGridViewTextBoxColumn2.HeaderText = "WORKSPACEID_";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.DataPropertyName = "WORKSPACETYPE";
+            this.dataGridViewTextBoxColumn3.HeaderText = "WORKSPACETYPE";
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.DataPropertyName = "HOURLYRATE";
+            this.dataGridViewTextBoxColumn4.HeaderText = "HOURLYRATE";
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.DataPropertyName = "DAILYRATE";
+            this.dataGridViewTextBoxColumn5.HeaderText = "DAILYRATE";
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            // 
+            // dataGridViewCheckBoxColumn1
+            // 
+            this.dataGridViewCheckBoxColumn1.DataPropertyName = "AVAILABILITYSTATUS";
+            this.dataGridViewCheckBoxColumn1.HeaderText = "AVAILABILITYSTATUS";
+            this.dataGridViewCheckBoxColumn1.Name = "dataGridViewCheckBoxColumn1";
+            // 
+            // wORKSPACEBindingSource
+            // 
+            this.wORKSPACEBindingSource.DataMember = "WORKSPACE";
+            this.wORKSPACEBindingSource.DataSource = this.coworkingDBDataSet;
+            // 
+            // mEMBERSTableAdapter
+            // 
+            this.mEMBERSTableAdapter.ClearBeforeFill = true;
+            // 
+            // rESERVATIONBindingSource
+            // 
+            this.rESERVATIONBindingSource.DataMember = "RESERVATION";
+            this.rESERVATIONBindingSource.DataSource = this.coworkingDBDataSet;
+            // 
+            // rESERVATIONTableAdapter
+            // 
+            this.rESERVATIONTableAdapter.ClearBeforeFill = true;
+            // 
+            // coworkingDBDataSetBindingSource
+            // 
+            this.coworkingDBDataSetBindingSource.DataSource = this.coworkingDBDataSet;
+            this.coworkingDBDataSetBindingSource.Position = 0;
+            // 
+            // rESERVATIONBindingSource2
+            // 
+            this.rESERVATIONBindingSource2.DataMember = "RESERVATION";
+            this.rESERVATIONBindingSource2.DataSource = this.coworkingDBDataSetBindingSource;
+            // 
+            // mEMBERSBindingSource1
+            // 
+            this.mEMBERSBindingSource1.DataMember = "MEMBERS";
+            this.mEMBERSBindingSource1.DataSource = this.coworkingDBDataSetBindingSource;
+            // 
+            // coworkingDBDataSet1
+            // 
+            this.coworkingDBDataSet1.DataSetName = "CoworkingDBDataSet";
+            this.coworkingDBDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // rEPORTBindingSource
+            // 
+            this.rEPORTBindingSource.DataMember = "REPORT";
+            this.rEPORTBindingSource.DataSource = this.coworkingDBDataSet1;
+            // 
+            // rEPORTTableAdapter
+            // 
+            this.rEPORTTableAdapter.ClearBeforeFill = true;
+            // 
+            // wORKSPACETableAdapter
+            // 
+            this.wORKSPACETableAdapter.ClearBeforeFill = true;
+            // 
+            // tableAdapterManager
+            // 
+            this.tableAdapterManager.BackupDataSetBeforeUpdate = false;
+            this.tableAdapterManager.EQUIPMENTTableAdapter = null;
+            this.tableAdapterManager.MEMBERSTableAdapter = this.mEMBERSTableAdapter;
+            this.tableAdapterManager.RESERVATIONTableAdapter = this.rESERVATIONTableAdapter;
+            this.tableAdapterManager.RESERVED_EQUIPMENTTableAdapter = null;
+            this.tableAdapterManager.UpdateOrder = Coworking.CoworkingDBDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
+            this.tableAdapterManager.URBAN_HUBTableAdapter = null;
+            this.tableAdapterManager.WORKSPACETableAdapter = this.wORKSPACETableAdapter;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(20, 40);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(41, 13);
+            this.label11.TabIndex = 24;
+            this.label11.Text = "Hub ID";
+            // 
+            // availability_input
+            // 
+            this.availability_input.AutoSize = true;
+            this.availability_input.Location = new System.Drawing.Point(114, 184);
+            this.availability_input.Name = "availability_input";
+            this.availability_input.Size = new System.Drawing.Size(15, 14);
+            this.availability_input.TabIndex = 25;
+            this.availability_input.UseVisualStyleBackColor = true;
+            // 
+            // dailyInput
+            // 
+            this.dailyInput.Location = new System.Drawing.Point(114, 151);
+            this.dailyInput.Name = "dailyInput";
+            this.dailyInput.Size = new System.Drawing.Size(100, 20);
+            this.dailyInput.TabIndex = 26;
+            // 
+            // hourlyInput
+            // 
+            this.hourlyInput.Location = new System.Drawing.Point(114, 123);
+            this.hourlyInput.Name = "hourlyInput";
+            this.hourlyInput.Size = new System.Drawing.Size(100, 20);
+            this.hourlyInput.TabIndex = 27;
+            // 
+            // workspaceType_input
+            // 
+            this.workspaceType_input.Location = new System.Drawing.Point(114, 94);
+            this.workspaceType_input.Name = "workspaceType_input";
+            this.workspaceType_input.Size = new System.Drawing.Size(100, 20);
+            this.workspaceType_input.TabIndex = 28;
+            // 
+            // workspaceId_input
+            // 
+            this.workspaceId_input.Location = new System.Drawing.Point(114, 68);
+            this.workspaceId_input.Name = "workspaceId_input";
+            this.workspaceId_input.Size = new System.Drawing.Size(100, 20);
+            this.workspaceId_input.TabIndex = 29;
+            // 
+            // hubId_input
+            // 
+            this.hubId_input.Location = new System.Drawing.Point(114, 40);
+            this.hubId_input.Name = "hubId_input";
+            this.hubId_input.Size = new System.Drawing.Size(100, 20);
+            this.hubId_input.TabIndex = 30;
+            // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(931, 468);
+            this.ClientSize = new System.Drawing.Size(700, 380);
             this.Controls.Add(this.txt);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load_1);
@@ -770,14 +1082,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource1)).EndInit();
             this.tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).EndInit();
+            this.tabPage4.ResumeLayout(false);
+            this.tabPage4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.wORKSPACEDataGridView)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wORKSPACEBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSetBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rESERVATIONBindingSource2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -856,6 +1172,33 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn sTARTTIMEDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn eNDTIMEDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn sTATUSDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.TabPage tabPage4;
+        private System.Windows.Forms.BindingSource wORKSPACEBindingSource;
+        private CoworkingDBDataSetTableAdapters.WORKSPACETableAdapter wORKSPACETableAdapter;
+        private CoworkingDBDataSetTableAdapters.TableAdapterManager tableAdapterManager;
+        private System.Windows.Forms.DataGridView wORKSPACEDataGridView;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn dataGridViewCheckBoxColumn1;
+        private System.Windows.Forms.Button deleteWorkspace;
+        private System.Windows.Forms.Button updateWorkspace;
+        private System.Windows.Forms.Button addWorkspace;
+        private System.Windows.Forms.Button showWorkspace;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.CheckBox availability_input;
+        private System.Windows.Forms.TextBox hubId_input;
+        private System.Windows.Forms.TextBox workspaceId_input;
+        private System.Windows.Forms.TextBox workspaceType_input;
+        private System.Windows.Forms.TextBox hourlyInput;
+        private System.Windows.Forms.TextBox dailyInput;
     }
 }
 
