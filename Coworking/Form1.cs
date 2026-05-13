@@ -26,6 +26,8 @@ namespace Coworking
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
+            // TODO: This line of code loads data into the 'coworkingDBDataSet.RESERVED_EQUIPMENT' table. You can move, or remove it, as needed.
+            
             // TODO: This line of code loads data into the 'coworkingDBDataSet.URBAN_HUB' table. You can move, or remove it, as needed.
             this.uRBAN_HUBTableAdapter.Fill(this.coworkingDBDataSet.URBAN_HUB);
             // TODO: This line of code loads data into the 'coworkingDBDataSet.WORKSPACE' table. You can move, or remove it, as needed.
@@ -231,6 +233,63 @@ namespace Coworking
         {
             Available_Workspaces form2 = new Available_Workspaces();
             form2.Show();
+        }
+
+        private void label17_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label18_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addReservedEquipment_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "INSERT INTO RESERVED_EQUIPMENT (RESERVATIONID, EQUIPMENTID, DURATIONOFUSER) VALUES ('" +
+                         reservationID_input.Text + "','" +
+                         equipmentID_input.Text + "','" +
+                         duration_input.Text + "')";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Add has been successful");
+        }
+
+        private void show_reserved_equipment_btn_Click(object sender, EventArgs e)
+        {
+            this.rESERVED_EQUIPMENTTableAdapter.Fill(this.coworkingDBDataSet.RESERVED_EQUIPMENT);
+        }
+
+        private void deleteReservedEquipment_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "DELETE FROM RESERVED_EQUIPMENT " +
+                                     "WHERE RESERVATIONID = '" + reservationID_input.Text + "' AND EQUIPMENTID = '" + equipmentID_input.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Delete has been successful");
+        }
+
+        private void updateReservedEquipment_Click(object sender, EventArgs e)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlConnection.Open();
+            sqlCommand.CommandText = "UPDATE RESERVED_EQUIPMENT SET " +
+                          "DURATIONOFUSER = '" + duration_input.Text + "' " +
+                          "WHERE RESERVATIONID = '" + reservationID_input.Text + "' AND EQUIPMENTID = '" + equipmentID_input.Text + "'";
+            sqlCommand.ExecuteNonQuery();
+            sqlConnection.Close();
+            MessageBox.Show("Updated has been successful");
         }
     }
 }

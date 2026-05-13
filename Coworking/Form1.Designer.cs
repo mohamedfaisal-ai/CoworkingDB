@@ -133,6 +133,23 @@
             this.uRBAN_HUBTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.URBAN_HUBTableAdapter();
             this.fKRESERVATBOOKEDWORKSPACBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.button1 = new System.Windows.Forms.Button();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
+            this.rESERVED_EQUIPMENTBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.rESERVED_EQUIPMENTTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.RESERVED_EQUIPMENTTableAdapter();
+            this.rESERVED_EQUIPMENTDataGridView = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
+            this.label19 = new System.Windows.Forms.Label();
+            this.equipmentID_input = new System.Windows.Forms.TextBox();
+            this.reservationID_input = new System.Windows.Forms.TextBox();
+            this.duration_input = new System.Windows.Forms.TextBox();
+            this.addReservedEquipment = new System.Windows.Forms.Button();
+            this.updateReservedEquipment = new System.Windows.Forms.Button();
+            this.deleteReservedEquipment = new System.Windows.Forms.Button();
+            this.show_reserved_equipment_btn = new System.Windows.Forms.Button();
             this.txt.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
@@ -157,6 +174,9 @@
             this.tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.uRBAN_HUBBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fKRESERVATBOOKEDWORKSPACBindingSource)).BeginInit();
+            this.tabPage6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVED_EQUIPMENTBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVED_EQUIPMENTDataGridView)).BeginInit();
             this.SuspendLayout();
             // 
             // txt
@@ -165,6 +185,7 @@
             this.txt.Controls.Add(this.tabPage2);
             this.txt.Controls.Add(this.tabPage3);
             this.txt.Controls.Add(this.tabPage4);
+            this.txt.Controls.Add(this.tabPage6);
             this.txt.Controls.Add(this.tabPage5);
             this.txt.Location = new System.Drawing.Point(0, 2);
             this.txt.Margin = new System.Windows.Forms.Padding(2);
@@ -1105,6 +1126,158 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
+            // tabPage6
+            // 
+            this.tabPage6.Controls.Add(this.show_reserved_equipment_btn);
+            this.tabPage6.Controls.Add(this.deleteReservedEquipment);
+            this.tabPage6.Controls.Add(this.updateReservedEquipment);
+            this.tabPage6.Controls.Add(this.addReservedEquipment);
+            this.tabPage6.Controls.Add(this.duration_input);
+            this.tabPage6.Controls.Add(this.reservationID_input);
+            this.tabPage6.Controls.Add(this.equipmentID_input);
+            this.tabPage6.Controls.Add(this.label19);
+            this.tabPage6.Controls.Add(this.label18);
+            this.tabPage6.Controls.Add(this.label17);
+            this.tabPage6.Controls.Add(this.rESERVED_EQUIPMENTDataGridView);
+            this.tabPage6.Location = new System.Drawing.Point(4, 22);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage6.Size = new System.Drawing.Size(692, 352);
+            this.tabPage6.TabIndex = 5;
+            this.tabPage6.Text = "Reserved Equipment";
+            this.tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // rESERVED_EQUIPMENTBindingSource
+            // 
+            this.rESERVED_EQUIPMENTBindingSource.DataMember = "RESERVED_EQUIPMENT";
+            this.rESERVED_EQUIPMENTBindingSource.DataSource = this.coworkingDBDataSet;
+            // 
+            // rESERVED_EQUIPMENTTableAdapter
+            // 
+            this.rESERVED_EQUIPMENTTableAdapter.ClearBeforeFill = true;
+            // 
+            // rESERVED_EQUIPMENTDataGridView
+            // 
+            this.rESERVED_EQUIPMENTDataGridView.AutoGenerateColumns = false;
+            this.rESERVED_EQUIPMENTDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.rESERVED_EQUIPMENTDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn6,
+            this.dataGridViewTextBoxColumn7,
+            this.dataGridViewTextBoxColumn8});
+            this.rESERVED_EQUIPMENTDataGridView.DataSource = this.rESERVED_EQUIPMENTBindingSource;
+            this.rESERVED_EQUIPMENTDataGridView.Location = new System.Drawing.Point(334, 15);
+            this.rESERVED_EQUIPMENTDataGridView.Name = "rESERVED_EQUIPMENTDataGridView";
+            this.rESERVED_EQUIPMENTDataGridView.Size = new System.Drawing.Size(341, 220);
+            this.rESERVED_EQUIPMENTDataGridView.TabIndex = 0;
+            // 
+            // dataGridViewTextBoxColumn6
+            // 
+            this.dataGridViewTextBoxColumn6.DataPropertyName = "EQUIPMENTID";
+            this.dataGridViewTextBoxColumn6.HeaderText = "EQUIPMENTID";
+            this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
+            // 
+            // dataGridViewTextBoxColumn7
+            // 
+            this.dataGridViewTextBoxColumn7.DataPropertyName = "RESERVATIONID";
+            this.dataGridViewTextBoxColumn7.HeaderText = "RESERVATIONID";
+            this.dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
+            // 
+            // dataGridViewTextBoxColumn8
+            // 
+            this.dataGridViewTextBoxColumn8.DataPropertyName = "DURATIONOFUSER";
+            this.dataGridViewTextBoxColumn8.HeaderText = "DURATIONOFUSER";
+            this.dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Location = new System.Drawing.Point(30, 42);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(74, 13);
+            this.label17.TabIndex = 1;
+            this.label17.Text = "Equipment ID:";
+            this.label17.Click += new System.EventHandler(this.label17_Click);
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Location = new System.Drawing.Point(30, 76);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(81, 13);
+            this.label18.TabIndex = 2;
+            this.label18.Text = "Reservation ID:";
+            this.label18.Click += new System.EventHandler(this.label18_Click);
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Location = new System.Drawing.Point(30, 111);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(82, 13);
+            this.label19.TabIndex = 3;
+            this.label19.Text = "Duration of use:";
+            // 
+            // equipmentID_input
+            // 
+            this.equipmentID_input.Location = new System.Drawing.Point(123, 39);
+            this.equipmentID_input.Name = "equipmentID_input";
+            this.equipmentID_input.Size = new System.Drawing.Size(100, 20);
+            this.equipmentID_input.TabIndex = 4;
+            // 
+            // reservationID_input
+            // 
+            this.reservationID_input.Location = new System.Drawing.Point(123, 73);
+            this.reservationID_input.Name = "reservationID_input";
+            this.reservationID_input.Size = new System.Drawing.Size(100, 20);
+            this.reservationID_input.TabIndex = 5;
+            // 
+            // duration_input
+            // 
+            this.duration_input.Location = new System.Drawing.Point(123, 108);
+            this.duration_input.Name = "duration_input";
+            this.duration_input.Size = new System.Drawing.Size(100, 20);
+            this.duration_input.TabIndex = 6;
+            // 
+            // addReservedEquipment
+            // 
+            this.addReservedEquipment.Location = new System.Drawing.Point(51, 286);
+            this.addReservedEquipment.Name = "addReservedEquipment";
+            this.addReservedEquipment.Size = new System.Drawing.Size(75, 23);
+            this.addReservedEquipment.TabIndex = 7;
+            this.addReservedEquipment.Text = "Add";
+            this.addReservedEquipment.UseVisualStyleBackColor = true;
+            this.addReservedEquipment.Click += new System.EventHandler(this.addReservedEquipment_Click);
+            // 
+            // updateReservedEquipment
+            // 
+            this.updateReservedEquipment.Location = new System.Drawing.Point(186, 286);
+            this.updateReservedEquipment.Name = "updateReservedEquipment";
+            this.updateReservedEquipment.Size = new System.Drawing.Size(75, 23);
+            this.updateReservedEquipment.TabIndex = 8;
+            this.updateReservedEquipment.Text = "Update";
+            this.updateReservedEquipment.UseVisualStyleBackColor = true;
+            this.updateReservedEquipment.Click += new System.EventHandler(this.updateReservedEquipment_Click);
+            // 
+            // deleteReservedEquipment
+            // 
+            this.deleteReservedEquipment.Location = new System.Drawing.Point(334, 286);
+            this.deleteReservedEquipment.Name = "deleteReservedEquipment";
+            this.deleteReservedEquipment.Size = new System.Drawing.Size(75, 23);
+            this.deleteReservedEquipment.TabIndex = 9;
+            this.deleteReservedEquipment.Text = "Delete";
+            this.deleteReservedEquipment.UseVisualStyleBackColor = true;
+            this.deleteReservedEquipment.Click += new System.EventHandler(this.deleteReservedEquipment_Click);
+            // 
+            // show_reserved_equipment_btn
+            // 
+            this.show_reserved_equipment_btn.Location = new System.Drawing.Point(505, 286);
+            this.show_reserved_equipment_btn.Name = "show_reserved_equipment_btn";
+            this.show_reserved_equipment_btn.Size = new System.Drawing.Size(75, 23);
+            this.show_reserved_equipment_btn.TabIndex = 10;
+            this.show_reserved_equipment_btn.Text = "Show";
+            this.show_reserved_equipment_btn.UseVisualStyleBackColor = true;
+            this.show_reserved_equipment_btn.Click += new System.EventHandler(this.show_reserved_equipment_btn_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1142,6 +1315,10 @@
             this.tabPage5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.uRBAN_HUBBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fKRESERVATBOOKEDWORKSPACBindingSource)).EndInit();
+            this.tabPage6.ResumeLayout(false);
+            this.tabPage6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVED_EQUIPMENTBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.rESERVED_EQUIPMENTDataGridView)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1252,6 +1429,23 @@
         private System.Windows.Forms.BindingSource uRBAN_HUBBindingSource;
         private CoworkingDBDataSetTableAdapters.URBAN_HUBTableAdapter uRBAN_HUBTableAdapter;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TabPage tabPage6;
+        private System.Windows.Forms.BindingSource rESERVED_EQUIPMENTBindingSource;
+        private CoworkingDBDataSetTableAdapters.RESERVED_EQUIPMENTTableAdapter rESERVED_EQUIPMENTTableAdapter;
+        private System.Windows.Forms.DataGridView rESERVED_EQUIPMENTDataGridView;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.TextBox equipmentID_input;
+        private System.Windows.Forms.TextBox duration_input;
+        private System.Windows.Forms.TextBox reservationID_input;
+        private System.Windows.Forms.Button show_reserved_equipment_btn;
+        private System.Windows.Forms.Button deleteReservedEquipment;
+        private System.Windows.Forms.Button updateReservedEquipment;
+        private System.Windows.Forms.Button addReservedEquipment;
     }
 }
 
