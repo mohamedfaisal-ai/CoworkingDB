@@ -128,6 +128,11 @@
             this.workspaceType_input = new System.Windows.Forms.TextBox();
             this.workspaceId_input = new System.Windows.Forms.TextBox();
             this.hubId_input = new System.Windows.Forms.TextBox();
+            this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.uRBAN_HUBBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.uRBAN_HUBTableAdapter = new Coworking.CoworkingDBDataSetTableAdapters.URBAN_HUBTableAdapter();
+            this.fKRESERVATBOOKEDWORKSPACBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.button1 = new System.Windows.Forms.Button();
             this.txt.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
@@ -149,6 +154,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).BeginInit();
+            this.tabPage5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.uRBAN_HUBBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fKRESERVATBOOKEDWORKSPACBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // txt
@@ -157,6 +165,7 @@
             this.txt.Controls.Add(this.tabPage2);
             this.txt.Controls.Add(this.tabPage3);
             this.txt.Controls.Add(this.tabPage4);
+            this.txt.Controls.Add(this.tabPage5);
             this.txt.Location = new System.Drawing.Point(0, 2);
             this.txt.Margin = new System.Windows.Forms.Padding(2);
             this.txt.Name = "txt";
@@ -1060,6 +1069,42 @@
             this.hubId_input.Size = new System.Drawing.Size(100, 20);
             this.hubId_input.TabIndex = 30;
             // 
+            // tabPage5
+            // 
+            this.tabPage5.AutoScroll = true;
+            this.tabPage5.Controls.Add(this.button1);
+            this.tabPage5.Location = new System.Drawing.Point(4, 22);
+            this.tabPage5.Name = "tabPage5";
+            this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage5.Size = new System.Drawing.Size(692, 352);
+            this.tabPage5.TabIndex = 4;
+            this.tabPage5.Text = "available workspace";
+            this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // uRBAN_HUBBindingSource
+            // 
+            this.uRBAN_HUBBindingSource.DataMember = "URBAN_HUB";
+            this.uRBAN_HUBBindingSource.DataSource = this.coworkingDBDataSet;
+            // 
+            // uRBAN_HUBTableAdapter
+            // 
+            this.uRBAN_HUBTableAdapter.ClearBeforeFill = true;
+            // 
+            // fKRESERVATBOOKEDWORKSPACBindingSource
+            // 
+            this.fKRESERVATBOOKEDWORKSPACBindingSource.DataMember = "FK_RESERVAT_BOOKED_WORKSPAC";
+            this.fKRESERVATBOOKEDWORKSPACBindingSource.DataSource = this.wORKSPACEBindingSource;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(251, 157);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(169, 23);
+            this.button1.TabIndex = 0;
+            this.button1.Text = "Go to available workspace";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1094,6 +1139,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.mEMBERSBindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.coworkingDBDataSet1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.rEPORTBindingSource)).EndInit();
+            this.tabPage5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.uRBAN_HUBBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fKRESERVATBOOKEDWORKSPACBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1199,6 +1247,11 @@
         private System.Windows.Forms.TextBox workspaceType_input;
         private System.Windows.Forms.TextBox hourlyInput;
         private System.Windows.Forms.TextBox dailyInput;
+        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.BindingSource fKRESERVATBOOKEDWORKSPACBindingSource;
+        private System.Windows.Forms.BindingSource uRBAN_HUBBindingSource;
+        private CoworkingDBDataSetTableAdapters.URBAN_HUBTableAdapter uRBAN_HUBTableAdapter;
+        private System.Windows.Forms.Button button1;
     }
 }
 

@@ -26,8 +26,10 @@ namespace Coworking
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
+            // TODO: This line of code loads data into the 'coworkingDBDataSet.URBAN_HUB' table. You can move, or remove it, as needed.
+            this.uRBAN_HUBTableAdapter.Fill(this.coworkingDBDataSet.URBAN_HUB);
             // TODO: This line of code loads data into the 'coworkingDBDataSet.WORKSPACE' table. You can move, or remove it, as needed.
-           
+
 
         }
 
@@ -223,6 +225,12 @@ namespace Coworking
             sqlCommand.ExecuteNonQuery();
             sqlConnection.Close();
             MessageBox.Show("Deleted has been successful");
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Available_Workspaces form2 = new Available_Workspaces();
+            form2.Show();
         }
     }
 }
